@@ -85,7 +85,7 @@ sudo apt-get update
 sudo apt-get install -y build-essential cmake git curl zip unzip tar pkg-config \
   libx11-dev libx11-xcb-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev \
   libxkbcommon-dev libxkbcommon-x11-dev libfontconfig1-dev libcairo2-dev libfreetype6-dev \
-  libpango1.0-dev libwayland-dev wayland-protocols
+  libpango1.0-dev libwayland-dev wayland-protocols libgtkmm-3.0-dev libsqlite3-dev
 git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
 ~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
 echo 'export VCPKG_ROOT="$HOME/vcpkg"' >> ~/.bashrc
