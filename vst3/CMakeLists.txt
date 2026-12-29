@@ -17,6 +17,8 @@ set(vst2413p_sources
     ${vst2413_plugin_main}
     ../source/SynthDriver.cpp
     ../source/SynthDriver.h
+    ../source/OpllDevice.cpp
+    ../source/OpllDevice.h
     ../source/emu2413/emu2413.c
     ../source/emu2413/emu2413.h)
 
@@ -41,6 +43,8 @@ set(vst2413r_sources
     ${vst2413_plugin_main}
     ../source/RhythmDriver.cpp
     ../source/RhythmDriver.h
+    ../source/OpllDevice.cpp
+    ../source/OpllDevice.h
     ../source/emu2413/emu2413.c
     ../source/emu2413/emu2413.h)
 
@@ -64,6 +68,8 @@ set(vst2413s_sources
     ${vst2413_plugin_main}
     ../source/SynthDriver.cpp
     ../source/SynthDriver.h
+    ../source/OpllDevice.cpp
+    ../source/OpllDevice.h
     ../source/emu2413/emu2413.c
     ../source/emu2413/emu2413.h)
 

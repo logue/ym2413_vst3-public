@@ -1,25 +1,23 @@
-#ifndef __SynthDriver__
-#define __SynthDriver__
+#ifndef SYNTH_DRIVER_H
+#define SYNTH_DRIVER_H
 
+#include "OpllDevice.h"
+#include <array>
 #include <string>
-
-extern "C" {
-    struct __OPLL;
-}
 
 class SynthDriver {
 public:
-    typedef std::string String;
+    using String = std::string;
     
-    static const int kChannels = 9;
+    static constexpr int kChannels = 9;
     
-    enum ProgramID {
+    enum ProgramID : int {
         kProgramUser,
         kProgramFirstPreset,
         kPrograms = 16
     };
     
-    enum ParameterID {
+    enum ParameterID : int {
         kParameterAR0,
         kParameterAR1,
         kParameterDR0,
@@ -49,14 +47,13 @@ public:
         kParameters
     };
     
-    SynthDriver(unsigned int sampleRate);
-    ~SynthDriver();
+    explicit SynthDriver(unsigned int sampleRate);
     
     void SetSampleRate(unsigned int sampleRate);
     
     void SetProgram(ProgramID id) { program_ = id; }
-    ProgramID GetProgram() { return program_; }
-    String GetProgramName(ProgramID id);
+    ProgramID GetProgram() const { return program_; }
+    String GetProgramName(ProgramID id) const;
     
     void KeyOn(int note, float velocity);
     void KeyOff(int note);
@@ -65,31 +62,29 @@ public:
     void SetPitchWheel(float value);
     
     void SetParameter(ParameterID id, float value);
-    float GetParameter(ParameterID id);
-    String GetParameterName(ParameterID id);
-    String GetParameterLabel(ParameterID id);
-    String GetParameterText(ParameterID id);
+    float GetParameter(ParameterID id) const;
+    String GetParameterName(ParameterID id) const;
+    String GetParameterLabel(ParameterID id) const;
+    String GetParameterText(ParameterID id) const;
     
     float Step();
     
 private:
     struct ChannelInfo {
-        bool active_;
-        int note_;
-        int velocity_;
-        ChannelInfo() : active_(false) {}
+        bool active = false;
+        int note = 0;
     };
     
-    struct __OPLL* opll_;
-
-    ProgramID program_;
-    float parameters_[kParameters];
+    OpllDevice opll_;
     
-    ChannelInfo channels_[kChannels];
-    int lastChannel_;
-    float wheel_;
+    ProgramID program_ = kProgramUser;
+    std::array<float, kParameters> parameters_;
     
-    int ChooseChannelIndex();
+    std::array<ChannelInfo, kChannels> channels_{};
+    int lastChannel_ = 0;
+    float wheel_ = 0.0f;
+    
+    int ChooseChannelIndex() const;
 };
 
 #endif
