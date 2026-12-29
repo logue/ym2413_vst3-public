@@ -14,6 +14,9 @@ public:
     tresult PLUGIN_API getParamStringByValue (ParamID tag, ParamValue value, String128 string) SMTG_OVERRIDE;
     tresult PLUGIN_API getParamValueByString (ParamID tag, TChar* string, ParamValue& value) SMTG_OVERRIDE;
     IPlugView* PLUGIN_API createView (const char* name) SMTG_OVERRIDE;
+    // Routes MIDI program changes to the program list.
+    tresult PLUGIN_API getUnitByBus (MediaType type, BusDirection dir, int32 busIndex, int32 channel,
+                                     UnitID& unitId) SMTG_OVERRIDE;
     tresult PLUGIN_API getMidiControllerAssignment (int32 busIndex, int16 channel,
                                                     CtrlNumber midiControllerNumber,
                                                     ParamID& id) SMTG_OVERRIDE;

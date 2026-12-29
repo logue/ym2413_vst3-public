@@ -3,6 +3,7 @@
 #include "OutputGain.h"
 #include "base/source/fstreamer.h"
 #include "pluginterfaces/base/ustring.h"
+#include "pluginterfaces/vst/ivstcomponent.h"
 #include <algorithm>
 #include <cstring>
 
@@ -10,25 +11,28 @@ namespace Steinberg::Vst {
 using namespace Vst2413P;
 
 tresult PLUGIN_API Vst2413PController::initialize (FUnknown* context) {
-    const auto result = EditController::initialize (context);
+    const auto result = EditControllerEx1::initialize (context);
     if (result != kResultOk) return result;
-    auto* instrument = new StringListParameter (STR16 ("Instrument"), kInstrument, nullptr);
-    instrument->appendString (STR16 ("Violin"));
-    instrument->appendString (STR16 ("Guitar"));
-    instrument->appendString (STR16 ("Piano"));
-    instrument->appendString (STR16 ("Flute"));
-    instrument->appendString (STR16 ("Clarinet"));
-    instrument->appendString (STR16 ("Oboe"));
-    instrument->appendString (STR16 ("Trumpet"));
-    instrument->appendString (STR16 ("Organ"));
-    instrument->appendString (STR16 ("Horn"));
-    instrument->appendString (STR16 ("Synthesizer"));
-    instrument->appendString (STR16 ("Harpsichord"));
-    instrument->appendString (STR16 ("Vibraphone"));
-    instrument->appendString (STR16 ("S.Bass"));
-    instrument->appendString (STR16 ("A.Bass"));
-    instrument->appendString (STR16 ("E.Guitar"));
-    parameters.addParameter (instrument);
+    // The program list makes MIDI program changes select the instrument.
+    addUnit (new Unit (STR16 ("Root"), kRootUnitId, kNoParentUnitId, kInstrument));
+    auto* instruments = new ProgramList (STR16 ("Instrument"), kInstrument, kRootUnitId);
+    instruments->addProgram (STR16 ("Violin"));
+    instruments->addProgram (STR16 ("Guitar"));
+    instruments->addProgram (STR16 ("Piano"));
+    instruments->addProgram (STR16 ("Flute"));
+    instruments->addProgram (STR16 ("Clarinet"));
+    instruments->addProgram (STR16 ("Oboe"));
+    instruments->addProgram (STR16 ("Trumpet"));
+    instruments->addProgram (STR16 ("Organ"));
+    instruments->addProgram (STR16 ("Horn"));
+    instruments->addProgram (STR16 ("Synthesizer"));
+    instruments->addProgram (STR16 ("Harpsichord"));
+    instruments->addProgram (STR16 ("Vibraphone"));
+    instruments->addProgram (STR16 ("S.Bass"));
+    instruments->addProgram (STR16 ("A.Bass"));
+    instruments->addProgram (STR16 ("E.Guitar"));
+    addProgramList (instruments);
+    parameters.addParameter (instruments->getParameter ());
     parameters.addParameter (STR16 ("Pitch Wheel Range"), STR16 ("st"), 0, .25, ParameterInfo::kCanAutomate, kPitchWheelRange);
     parameters.addParameter (STR16 ("Fine Tune"), STR16 ("cent"), 0, .5, ParameterInfo::kCanAutomate, kFineTune);
     parameters.addParameter (STR16 ("Modulation"), nullptr, 0, 0, ParameterInfo::kCanAutomate, kModulation);
@@ -58,7 +62,7 @@ tresult PLUGIN_API Vst2413PController::getParamStringByValue (
     else if (tag == kFineTune)
         text.printFloat ((value - 0.5) * 100.0, 1);
     else
-        return EditController::getParamStringByValue (tag, value, string);
+        return EditControllerEx1::getParamStringByValue (tag, value, string);
     text.copyTo (string, 128);
     return kResultTrue;
 }
@@ -66,12 +70,19 @@ tresult PLUGIN_API Vst2413PController::getParamStringByValue (
 tresult PLUGIN_API Vst2413PController::getParamValueByString (
     ParamID tag, TChar* string, ParamValue& value) {
     if (tag != kPitchWheelRange && tag != kFineTune)
-        return EditController::getParamValueByString (tag, string, value);
+        return EditControllerEx1::getParamValueByString (tag, string, value);
     UString text (string, -1);
     double parsed = 0.0;
     if (!text.scanFloat (parsed)) return kResultFalse;
     value = tag == kPitchWheelRange ? parsed / 12.0 : parsed / 100.0 + 0.5;
     value = std::clamp (value, 0.0, 1.0);
+    return kResultTrue;
+}
+
+tresult PLUGIN_API Vst2413PController::getUnitByBus (
+    MediaType type, BusDirection dir, int32 busIndex, int32 /*channel*/, UnitID& unitId) {
+    if (type != kEvent || dir != kInput || busIndex != 0) return kResultFalse;
+    unitId = kRootUnitId;
     return kResultTrue;
 }
 
@@ -86,7 +97,6 @@ tresult PLUGIN_API Vst2413PController::getMidiControllerAssignment (
         case kCtrlExpression: id = kExpression; return kResultTrue;
         case kCtrlSustainOnOff: id = kHoldPedal; return kResultTrue;
         case kCtrlVibratoRate: id = kVibratoRate; return kResultTrue;
-        case kCtrlSoundVariation: id = kInstrument; return kResultTrue;
         case Steinberg::Vst::kPitchBend: id = Vst2413P::kPitchBend; return kResultTrue;
         default: return kResultFalse;
     }
