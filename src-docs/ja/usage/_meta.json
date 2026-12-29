@@ -1,0 +1,6 @@
+[
+  { "type": "file", "name": "index", "label": "はじめに" },
+  { "type": "file", "name": "plugins", "label": "プラグイン" },
+  { "type": "file", "name": "first-sound", "label": "最初の音を作る" },
+  { "type": "file", "name": "automation", "label": "オートメーションと保存" }
+]

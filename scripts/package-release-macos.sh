@@ -32,12 +32,16 @@ mkdir -p "$stage"
 for bundle in "${bundles[@]}"; do
   ditto "$bundle" "$stage/$(basename "$bundle")"
 done
-cp "$project_root"/{README.md,LICENSE,ACKNOWLEDGMENTS.md,NOTICE.md,THIRD_PARTY_NOTICES.md} "$stage/"
+cp "$project_root"/{README.md,LICENSE} "$stage/"
+for lang in ja en; do
+  mkdir -p "$stage/licenses/$lang"
+  cp "$project_root/src-docs/$lang/license"/{third-party-notices,notice,acknowledgments}.md "$stage/licenses/$lang/"
+done
 ditto "$project_root/docs" "$stage/docs"
 
 # Drag & drop target. A symlink cannot expand "~", so the shared plug-in folder
 # /Library/Audio/Plug-Ins/VST3 is linked (Finder asks for an administrator
-# password when copying there). For a per-user install, see docs/INSTALL.md.
+# password when copying there). For a per-user install, see src-docs/en/guide/install.md.
 ln -s /Library/Audio/Plug-Ins/VST3 "$stage/VST3"
 
 hdiutil create -volname "VST2413 $version" -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$dmg" >/dev/null

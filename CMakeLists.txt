@@ -23,7 +23,7 @@ set(VST3_SDK_ROOT "${_vst3_sdk_default}" CACHE PATH "Path to the Steinberg VST 3
 if (NOT EXISTS "${VST3_SDK_ROOT}/CMakeLists.txt")
     message(FATAL_ERROR
         "VST 3 SDK was not found at '${VST3_SDK_ROOT}'. Configure with the vcpkg toolchain "
-        "(set VCPKG_ROOT or pass -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake). See docs/BUILD.md.")
+        "(set VCPKG_ROOT or pass -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake). See src-docs/en/guide/build.md.")
 endif()
 
 # Keep SDK examples out of the product build.

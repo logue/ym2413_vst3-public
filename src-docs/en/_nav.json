@@ -1,0 +1,17 @@
+[
+  {
+    "text": "Guide",
+    "link": "/guide/install",
+    "activeMatch": "/guide/"
+  },
+  {
+    "text": "Usage",
+    "link": "/usage/",
+    "activeMatch": "/usage/"
+  },
+  {
+    "text": "License",
+    "link": "/license/",
+    "activeMatch": "/license/"
+  }
+]

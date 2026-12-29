@@ -1,0 +1,17 @@
+[
+  {
+    "text": "ガイド",
+    "link": "/guide/install",
+    "activeMatch": "/guide/"
+  },
+  {
+    "text": "使い方",
+    "link": "/usage/",
+    "activeMatch": "/usage/"
+  },
+  {
+    "text": "ライセンス",
+    "link": "/license/",
+    "activeMatch": "/license/"
+  }
+]

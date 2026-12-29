@@ -1,0 +1,5 @@
+[
+  { "type": "file", "name": "install", "label": "インストール" },
+  { "type": "file", "name": "build", "label": "ビルド" },
+  { "type": "file", "name": "release", "label": "公開前チェックリスト" }
+]

@@ -36,3 +36,10 @@ DerivedData
 windows/Debug
 windows/Release
 windows/ipch
+
+
+# rstack
+node_modules
+.rstack
+dist
+docs

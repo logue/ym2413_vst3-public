@@ -1,24 +1,22 @@
-# 第三者ソフトウェア通知 / Third-party software notices
+# 第三者ソフトウェア通知
 
-## 日本語
+このプロジェクトと配布物（Windows ZIP / macOS DMG）には、以下の通知を同梱します。これは法的通知のための文書です。ライセンス原文は英語版を優先し、下の「ライセンス原文」に改変せず収録しています。
 
-このプロジェクトと Windows 配布 ZIP には、以下の通知を同梱します。これは法的通知のための文書です。ライセンス原文は英語版を優先し、下の English section に改変せず収録しています。
-
-| 構成要素 | 由来 | ライセンス / 配布時に必要なこと |
-| --- | --- | --- |
-| emu2413 | Mitsutaka Okazaki | 原文通知を削除・変更しない。変更版は変更版であると明示する。 |
-| VST3 SDK 3.8.1 | Steinberg Media Technologies GmbH | MIT。著作権表示と許諾文をコピーまたは主要部分へ残す。 |
-| VSTGUI | Steinberg Media Technologies GmbH | BSD 3 条項。バイナリ配布では文書または配布物へ通知・免責条項を再掲する。権利者名を宣伝・推奨に使わない。 |
-| Expat | Thai Open Source Software Center Ltd | MIT。著作権表示と許諾文を残す。 |
-| miniz | RAD Game Tools / Valve Software / Rich Geldreich / Tenacious Software LLC | MIT。著作権表示と許諾文を残す。 |
-| RapidJSON | THL A29 Limited (Tencent) / Milo Yip | MIT。著作権表示と許諾文を残す。 |
-| msinttypes | Alexander Chemeris / THL A29 Limited | RapidJSON の Microsoft Visual C++ 用補助ヘッダー。BSD 3 条項。 |
+| 構成要素       | 由来                                                                      | ライセンス / 配布時に必要なこと                                                                          |
+| -------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| emu2413        | Mitsutaka Okazaki                                                         | 原文通知を削除・変更しない。変更版は変更版であると明示する。                                             |
+| VST3 SDK 3.8.1 | Steinberg Media Technologies GmbH                                         | MIT。著作権表示と許諾文をコピーまたは主要部分へ残す。                                                    |
+| VSTGUI         | Steinberg Media Technologies GmbH                                         | BSD 3 条項。バイナリ配布では文書または配布物へ通知・免責条項を再掲する。権利者名を宣伝・推奨に使わない。 |
+| Expat          | Thai Open Source Software Center Ltd                                      | MIT。著作権表示と許諾文を残す。                                                                          |
+| miniz          | RAD Game Tools / Valve Software / Rich Geldreich / Tenacious Software LLC | MIT。著作権表示と許諾文を残す。                                                                          |
+| RapidJSON      | THL A29 Limited (Tencent) / Milo Yip                                      | MIT。著作権表示と許諾文を残す。                                                                          |
+| msinttypes     | Alexander Chemeris / THL A29 Limited                                      | RapidJSON の Microsoft Visual C++ 用補助ヘッダー。BSD 3 条項。                                           |
 
 今回の監査では、VSTGUI の UI 記述パーサーが Expat、miniz、RapidJSON をコンパイル対象に含むことを確認しました。RapidJSON に同梱される JSON_checker は本プロジェクトのビルド対象・配布物に含めません。そのため JSON License の “Good, not Evil” 条項は、このバイナリには適用されません。
 
-VST / VST Compatible ロゴは Steinberg の商標です。SDK の `doc/artwork/VST_Compatible_Logo_Steinberg_with_TM.png` を無改変で `docs/assets/` へ収録し、README とインストール文書、配布 ZIP に表示します。ロゴ利用は権利者による承認・保証を意味しません。
+VST / VST Compatible ロゴは Steinberg の商標です。SDK の `doc/artwork/VST_Compatible_Logo_Steinberg_with_TM.png` を無改変で `src-docs/public/assets/` へ収録し、ドキュメントのライセンスページ（配布物の `docs/` にも同梱）に表示します。ロゴ利用は権利者による承認・保証を意味しません。
 
-## English — authoritative license texts
+## ライセンス原文（英語）
 
 ### emu2413 — Mitsutaka Okazaki
 
@@ -70,12 +68,12 @@ VSTGUI LICENSE
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
 
-* Redistributions of source code must retain the above copyright notice,
+- Redistributions of source code must retain the above copyright notice,
   this list of conditions and the following disclaimer.
-* Redistributions in binary form must reproduce the above copyright notice,
+- Redistributions in binary form must reproduce the above copyright notice,
   this list of conditions and the following disclaimer in the documentation
   and/or other materials provided with the distribution.
-* Neither the name of the Steinberg Media Technologies nor the names of its
+- Neither the name of the Steinberg Media Technologies nor the names of its
   contributors may be used to endorse or promote products derived from this
   software without specific prior written permission.
 

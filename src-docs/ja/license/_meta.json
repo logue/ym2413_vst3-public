@@ -1,0 +1,6 @@
+[
+  { "type": "file", "name": "index", "label": "ライセンス" },
+  { "type": "file", "name": "third-party-notices", "label": "第三者ソフトウェア通知" },
+  { "type": "file", "name": "notice", "label": "由来と変更の通知" },
+  { "type": "file", "name": "acknowledgments", "label": "謝辞" }
+]

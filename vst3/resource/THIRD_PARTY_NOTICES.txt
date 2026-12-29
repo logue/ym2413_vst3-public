@@ -1,16 +1,16 @@
 第三者ソフトウェア通知 / Third-party software notices
 ====================================================
 
-日本語: このバンドルには第三者ソフトウェアが含まれます。配布 ZIP に同梱する
-THIRD_PARTY_NOTICES.md に、日本語の概要と完全な英語ライセンス原文があります。
+日本語: このバンドルには第三者ソフトウェアが含まれます。配布物に同梱する
+licenses/ja/third-party-notices.md に、日本語の概要と完全な英語ライセンス原文があります。
 English: This bundle includes third-party software. The distributed
-THIRD_PARTY_NOTICES.md contains a Japanese summary and the complete controlling
-English license texts.
+licenses/en/third-party-notices.md contains a summary and the complete
+controlling English license texts.
 
 This VST3 bundle includes code from emu2413, the VST3 SDK, VSTGUI, Expat,
 miniz, RapidJSON, and (where selected by the RapidJSON configuration)
-msinttypes. The complete bilingual notices are distributed beside this bundle
-in THIRD_PARTY_NOTICES.md. The controlling English license texts follow.
+msinttypes. The complete notices are distributed beside this bundle in
+licenses/ja/ and licenses/en/ (third-party-notices.md). The controlling English license texts follow.
 
 emu2413
 -------
@@ -86,4 +86,5 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 Expat / miniz / RapidJSON / msinttypes
 --------------------------------------
 These components use the MIT or BSD-3-Clause notices reproduced in the release
-file THIRD_PARTY_NOTICES.md. Distributors must retain that file with this bundle.
+file licenses/en/third-party-notices.md. Distributors must retain that file with
+this bundle.

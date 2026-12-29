@@ -1,0 +1,6 @@
+[
+  { "type": "file", "name": "index", "label": "Getting started" },
+  { "type": "file", "name": "plugins", "label": "Plug-ins" },
+  { "type": "file", "name": "first-sound", "label": "Creating a first sound" },
+  { "type": "file", "name": "automation", "label": "Automation and saving" }
+]

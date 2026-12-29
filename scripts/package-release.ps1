@@ -27,7 +27,14 @@ foreach ($bundle in $bundles) {
 
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 foreach ($bundle in $bundles) { Copy-Item -Recurse -Path $bundle -Destination $stage }
-Copy-Item -Path (Join-Path $projectRoot 'README.md'), (Join-Path $projectRoot 'LICENSE'), (Join-Path $projectRoot 'ACKNOWLEDGMENTS.md'), (Join-Path $projectRoot 'NOTICE.md'), (Join-Path $projectRoot 'THIRD_PARTY_NOTICES.md') -Destination $stage
+Copy-Item -Path (Join-Path $projectRoot 'README.md'), (Join-Path $projectRoot 'LICENSE') -Destination $stage
+foreach ($lang in 'ja', 'en') {
+    $licenseDir = Join-Path $stage "licenses\$lang"
+    New-Item -ItemType Directory -Force -Path $licenseDir | Out-Null
+    foreach ($name in 'third-party-notices.md', 'notice.md', 'acknowledgments.md') {
+        Copy-Item -Path (Join-Path $projectRoot "src-docs\$lang\license\$name") -Destination $licenseDir
+    }
+}
 Copy-Item -Recurse -Path (Join-Path $projectRoot 'docs') -Destination $stage
 Compress-Archive -Path $stage -DestinationPath $zip
 

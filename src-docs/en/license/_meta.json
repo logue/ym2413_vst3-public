@@ -1,0 +1,6 @@
+[
+  { "type": "file", "name": "index", "label": "License" },
+  { "type": "file", "name": "third-party-notices", "label": "Third-party software notices" },
+  { "type": "file", "name": "notice", "label": "Provenance and modification notice" },
+  { "type": "file", "name": "acknowledgments", "label": "Acknowledgements" }
+]

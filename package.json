@@ -1,0 +1,65 @@
+{
+  "name": "ym2413_vst3_public",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://github.com/logue/ym2413_vst3-public",
+  "bugs": {
+    "url": "https://github.com/logue/ym2413_vst3-public/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:logue/ym2413_vst3-public.git"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/logue"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/logue"
+    }
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Logue",
+    "email": "logue@hotmail.co.jp",
+    "url": "https://logue.dev/"
+  },
+  "contributors": [
+    {
+      "name": "Rulicia Misaki",
+      "url": "https://github.com/ruliciamisaki"
+    }
+  ],
+  "type": "module",
+  "scripts": {
+    "build:docs": "rs doc build",
+    "build:macos": "sh ./scripts/build-macos.sh",
+    "build:windows": "ps ./scripts/build-windows.ps1",
+    "dev": "rs doc dev",
+    "format": "rs fmt --write .",
+    "lint": "rs lint",
+    "prepare": "rs hooks",
+    "preview": "rs doc preview"
+  },
+  "dependencies": {
+    "@c60/rspress": "^0.3.0"
+  },
+  "devDependencies": {
+    "@rsbuild/plugin-sass": "^2.1.1",
+    "@rspress/core": "^2.2.1",
+    "@tsconfig/node-lts": "^26.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier-plugin-yaml": "^1.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rspress-plugin-katex": "^1.0.1",
+    "rspress-plugin-mermaid": "^2.0.0",
+    "rstack": "^0.10.3",
+    "typescript": "^7.1.2"
+  }
+}
