@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Creates a .tar.gz containing the three VST3 bundles, the legal notices and docs.
 #
-# Usage: VERSION=1.0.0 bash scripts/package-release-linux.sh
+# Usage: VERSION=1.1.0 bash scripts/package-release-linux.sh
 set -euo pipefail
 
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
-version="${VERSION:-1.0.0}"
+version="${VERSION:-1.1.0}"
 configuration="${CONFIGURATION:-Release}"
 build_dir="${BUILD_DIR:-$project_root/build}"
 output_dir="${OUTPUT_DIR:-$project_root/dist}"

@@ -6,7 +6,7 @@ if (NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
     set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "")
 endif()
 
-project(vst2413_vst3 VERSION 1.0.0 LANGUAGES C CXX)
+project(vst2413_vst3 VERSION 1.1.0 LANGUAGES C CXX)
 if (APPLE)
     # VSTGUI's macOS backend contains Objective-C++ sources.
     enable_language(OBJC OBJCXX)
