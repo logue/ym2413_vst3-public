@@ -2,6 +2,8 @@
 
 ![VST2413](/assets/logo.png)
 
+ビルド済みのプラグインは、[GitHub の Releases ページ](https://github.com/logue/ym2413_vst3-public/releases)からダウンロードできます。Windows 版は ZIP、macOS 版は DMG です。
+
 ## Windows（検証済み）
 
 1. `VST2413-*-windows-x86_64.zip` を展開します。
@@ -31,8 +33,13 @@ Intel / Apple Silicon の universal binary として、macOS 実機でのビル�
 
 DMG を開き、`.vst3` を同梱の `VST3` フォルダー（`/Library/Audio/Plug-Ins/VST3`、管理者パスワードが必要）へドラッグします。自分のユーザーだけに入れる場合は `~/Library/Audio/Plug-Ins/VST3/` へコピーしてください。
 
-通常のユーザー別配置先は `~/Library/Audio/Plug-Ins/VST3/` です。全ユーザー用の `/Library/Audio/Plug-Ins/VST3/` は管理者権限が必要です。> **注意:** macOS 版はコード署名・公証を行っていません。macOS のセキュリティ設定（Gatekeeper）により読み込みを拒否される場合は、配置後に次のコマンドで隔離属性を外してください。
+通常のユーザー別配置先は `~/Library/Audio/Plug-Ins/VST3/` です。全ユーザー用の `/Library/Audio/Plug-Ins/VST3/` は管理者権限が必要です。
 
-> ```bash
-> xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/VST2413*.vst3
-> ```
+:::note
+macOS 版はコード署名・公証を行っていません。macOS のセキュリティ設定（Gatekeeper）により読み込みを拒否される場合は、配置後に次のコマンドで隔離属性を外してください。
+
+```bash
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/VST2413*.vst3
+```
+
+:::
