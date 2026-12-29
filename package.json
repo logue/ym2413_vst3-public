@@ -55,7 +55,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint-config-prettier": "^10.2.0",
-    "prettier-plugin-yaml": "^1.4.3",
+    "prettier-plugin-yaml": "^1.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rspress-plugin-katex": "^1.0.1",
