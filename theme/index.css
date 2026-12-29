@@ -1,0 +1,7 @@
+/* Home page features: crop the screenshots to one shape so that the tiles line up. */
+section > cds-clickable-tile > img {
+  aspect-ratio: 1212 / 746;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}

@@ -2,6 +2,8 @@ import { Layout as FullereneLayout } from '@c60/rspress/theme';
 
 import type { ComponentProps, ReactElement } from 'react';
 
+import './index.css';
+
 // rslint-disable-next-line import/no-relative-parent-imports -- theme/ sits outside src/.
 export * from '@c60/rspress/theme';
 
