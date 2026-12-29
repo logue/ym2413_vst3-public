@@ -63,6 +63,14 @@ TL は画面上では共通欄にありますが、レジスタ上は MODULATOR 
 
 MUL のレジスタ値と実際の倍率は、順に `1/2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 12, 12, 15, 15` です。
 
+```mermaid
+xychart-beta
+    title "ADSR Envelope"
+    x-axis ["Note On", "Attack", "Decay", "Sustain", "Note Off", "Release"]
+    y-axis "Level" 0 --> 100
+    line [0, 100, 60, 60, 60, 0]
+```
+
 ### その他
 
 - **Fine Tune**: 全体の音程を -50 ～ +50 cent で調整します。

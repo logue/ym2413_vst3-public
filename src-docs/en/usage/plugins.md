@@ -63,6 +63,14 @@ Although TL appears in the common section, the register controls MODULATOR Total
 
 MUL register values correspond to `1/2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 12, 12, 15, 15`.
 
+```mermaid
+xychart-beta
+    title "ADSR Envelope"
+    x-axis ["Note On", "Attack", "Decay", "Sustain", "Note Off", "Release"]
+    y-axis "Level" 0 --> 100
+    line [0, 100, 60, 60, 60, 0]
+```
+
 ### Other controls
 
 - **Fine Tune** adjusts global tuning from -50 to +50 cents.

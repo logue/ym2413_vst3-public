@@ -1,131 +1,112 @@
 #include "RhythmDriver.h"
-#include "emu2413/emu2413.h"
-#include <cmath>
-
-#ifdef _WIN32
-#define snprintf _snprintf
-#endif
 
 namespace {
-    // OPLL master clock = 3.579545 MHz
-    const unsigned int kMasterClock = 3579545;
+    constexpr int kRegisterRhythm = 0x0e;
+    constexpr int kRegisterVolume = 0x36;
     
-#pragma mark
-#pragma mark OPLL controller functions
-
-    namespace OPLLC {
-        void ResetRhythmMode(OPLL* opll) {
-            OPLL_writeReg(opll, 0x0e, 0x20);
-            OPLL_writeReg(opll, 0x16, 0x20);
-            OPLL_writeReg(opll, 0x17, 0x50);
-            OPLL_writeReg(opll, 0x18, 0xC0);
-            OPLL_writeReg(opll, 0x26, 0x05);
-            OPLL_writeReg(opll, 0x27, 0x05);
-            OPLL_writeReg(opll, 0x28, 0x01);
-        }
-        
-        void SendKeyState(OPLL* opll, int state) {
-            OPLL_writeReg(opll, 0xe, 0x20 + (state & 0x1f));
-        }
-        
-        void SetVolumeRegisters(OPLL* opll, const float* volumes, int position) {
-            int data1 = (1.0f - volumes[position & 6]) * 15;
-            int data2 = (1.0f - volumes[position | 1]) * 15;
-            OPLL_writeReg(opll, 0x36 + position / 2, data1 + (data2 << 4));
-        }
-    }
-
-#pragma mark
-#pragma mark Utility functions
+    constexpr int kRhythmModeBit = 0x20;
+    constexpr int kKeyMask = 0x1f;
+    constexpr int kMaxAttenuation = 15;
     
-    int NoteToKeyBit(int note) {
+    struct Instrument {
+        int keyBit;
+        int volumeSlot;
+    };
+    
+    constexpr Instrument kKick   {0x10, 0};
+    constexpr Instrument kSnare  {0x08, 2};
+    constexpr Instrument kTom    {0x04, 5};
+    constexpr Instrument kCymbal {0x02, 4};
+    constexpr Instrument kHat    {0x01, 3};
+    constexpr Instrument kNone   {0x00, 1}; // Slot 1 is not used by the chip.
+    
+    constexpr Instrument NoteToInstrument(int note) noexcept {
         switch (note) {
             case 36:
-                return 16; // kick
+                return kKick;
             case 38:
-                return 8; // snare
+                return kSnare;
             case 43:
             case 47:
             case 50:
-                return 4; // tom
+                return kTom;
             case 49:
             case 51:
-                return 2; // cymbal
+                return kCymbal;
             case 42:
             case 44:
-                return 1; // hat
+                return kHat;
+            default:
+                return kNone;
         }
-        return 0;
     }
     
-    int NoteToVolumeRegisterPosition(int note) {
-        switch (note) {
-            case 36:
-                return 0; // kick
-            case 38:
-                return 2; // snare
-            case 43:
-            case 47:
-            case 50:
-                return 5; // tom
-            case 49:
-            case 51:
-                return 4; // cymbal
-            case 42:
-            case 44:
-                return 3; // hat
-        }
-        return 1; // null
+    constexpr int VolumeToAttenuation(float volume) noexcept {
+        return static_cast<int>((1.0f - volume) * kMaxAttenuation);
+    }
+    
+    void ResetRhythmMode(OpllDevice& opll) {
+        opll.WriteRegister(kRegisterRhythm, kRhythmModeBit);
+        // Recommended F-numbers and blocks for the rhythm channels.
+        opll.WriteRegister(0x16, 0x20);
+        opll.WriteRegister(0x17, 0x50);
+        opll.WriteRegister(0x18, 0xC0);
+        opll.WriteRegister(0x26, 0x05);
+        opll.WriteRegister(0x27, 0x05);
+        opll.WriteRegister(0x28, 0x01);
     }
 }
 
-#pragma mark
-#pragma mark Creation and destruction
+// Creation
 
 RhythmDriver::RhythmDriver(unsigned int sampleRate)
-:   opll_(0),
-    state_(0)
+:   opll_(sampleRate)
 {
-    for (int i = 0; i < 6; i++) volumes_[i] = 0;
-    opll_ = OPLL_new(kMasterClock, sampleRate);
-    OPLLC::ResetRhythmMode(opll_);
+    ResetRhythmMode(opll_);
 }
 
-RhythmDriver::~RhythmDriver() {
-    OPLL_delete(opll_);
-}
-
-#pragma mark
-#pragma mark Output setting
+// Output setting
 
 void RhythmDriver::SetSampleRate(unsigned int sampleRate) {
-    OPLL_set_rate(opll_, sampleRate);
+    opll_.SetSampleRate(sampleRate);
 }
 
-#pragma mark
-#pragma mark Key on and off
+// Key on and off
 
 void RhythmDriver::KeyOn(int note, float velocity) {
-    state_ |= NoteToKeyBit(note);
-    int vrp = NoteToVolumeRegisterPosition(note);
-    volumes_[vrp] = velocity;
-    OPLLC::SetVolumeRegisters(opll_, volumes_, vrp);
-    OPLLC::SendKeyState(opll_, state_);
+    const Instrument instrument = NoteToInstrument(note);
+    keyState_ |= instrument.keyBit;
+    volumes_[instrument.volumeSlot] = velocity;
+    SendVolume(instrument.volumeSlot);
+    SendKeyState();
 }
 
 void RhythmDriver::KeyOff(int note) {
-    state_ &= ~NoteToKeyBit(note);
-    OPLLC::SendKeyState(opll_, state_);
+    keyState_ &= ~NoteToInstrument(note).keyBit;
+    SendKeyState();
 }
 
 void RhythmDriver::KeyOffAll() {
-    state_ = 0;
-    OPLLC::SendKeyState(opll_, state_);
+    keyState_ = 0;
+    SendKeyState();
 }
 
-#pragma mark
-#pragma mark Output processing
+// Output processing
 
 float RhythmDriver::Step() {
-    return (4.0f / 32767) * OPLL_calc(opll_);
+    return opll_.Step();
+}
+
+// Internal functions
+
+void RhythmDriver::SendKeyState() {
+    opll_.WriteRegister(kRegisterRhythm, kRhythmModeBit + (keyState_ & kKeyMask));
+}
+
+void RhythmDriver::SendVolume(int slot) {
+    // Each register holds a pair of slots: even in the low nibble, odd in the high.
+    const int pair = slot / 2;
+    const int low = VolumeToAttenuation(volumes_[pair * 2]);
+    const int high = VolumeToAttenuation(volumes_[pair * 2 + 1]);
+    opll_.WriteRegister(kRegisterVolume + pair, low + (high << 4));
 }

@@ -1,3 +1,4 @@
+declare module '*.css';
 declare module '*.scss';
 
 interface ImportMetaEnv {

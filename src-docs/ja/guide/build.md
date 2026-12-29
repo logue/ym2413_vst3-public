@@ -4,7 +4,7 @@ VST3 SDK（MIT ライセンス）は [vcpkg](https://vcpkg.io/) のマニフェ�
 
 配布バイナリより、各自の環境でビルドすることを推奨します。以下に OS ごとのツール導入コマンドを示します。
 
-## Windows（検証済み）
+## Windows
 
 必要なもの:
 
@@ -44,7 +44,7 @@ C:\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 .\scripts\package-release.ps1 -Version 1.0.0
 ```
 
-## macOS（検証済み）
+## macOS
 
 必要なものは Xcode または Xcode Command Line Tools、CMake 3.25 以上、vcpkg（`VCPKG_ROOT`）です。スクリプトは universal binary を指定します。Command Line Tools のみの場合は、SDK の Xcode バージョン検査を通すため `XCODE_VERSION` を自動設定します。
 
@@ -73,3 +73,39 @@ bash scripts/install-macos.sh
 DMG を作るには `VERSION=1.0.0 bash scripts/package-release-macos.sh` を実行します。
 
 macOS 実機でビルド、SDK validator の通過、DAW での読み込みと動作を確認済みです。配布する場合は、コード署名と公証を行い、Gatekeeper の動作を確認してください。
+
+## Linux（未検証）
+
+Linux でのビルドと動作は確認していません。以下は、VST3 SDK と VSTGUI が必要とするパッケージを基にした Ubuntu 24.04 向けの手順です。必要なものは C++17 対応のコンパイラ、CMake 3.25 以上、vcpkg（`VCPKG_ROOT`）、VSTGUI が使う X11 / Wayland 関連の開発パッケージです。
+
+### ツールのインストール（apt）
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential cmake git curl zip unzip tar pkg-config \
+  libx11-dev libx11-xcb-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev \
+  libxkbcommon-dev libxkbcommon-x11-dev libfontconfig1-dev libcairo2-dev libfreetype6-dev \
+  libpango1.0-dev libwayland-dev wayland-protocols
+git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+echo 'export VCPKG_ROOT="$HOME/vcpkg"' >> ~/.bashrc
+export VCPKG_ROOT="$HOME/vcpkg"
+```
+
+### ビルド
+
+Linux 用のスクリプトはないため、CMake を直接実行します。
+
+```bash
+cmake -S . -B build \
+  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel --target vst2413p vst2413r vst2413s
+```
+
+生成物は `build/VST3/Release/VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。現在のユーザーに入れるには、`~/.vst3/` へコピーします。
+
+```bash
+mkdir -p ~/.vst3
+cp -R build/VST3/Release/VST2413{P,R,S}.vst3 ~/.vst3/
+```

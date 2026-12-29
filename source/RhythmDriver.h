@@ -1,18 +1,12 @@
-#ifndef __RhythmDriver__
-#define __RhythmDriver__
+#ifndef RHYTHM_DRIVER_H
+#define RHYTHM_DRIVER_H
 
-#include <string>
-
-extern "C" {
-    struct __OPLL;
-}
+#include "OpllDevice.h"
+#include <array>
 
 class RhythmDriver {
 public:
-    typedef std::string String;
-    
-    RhythmDriver(unsigned int sampleRate);
-    ~RhythmDriver();
+    explicit RhythmDriver(unsigned int sampleRate);
     
     void SetSampleRate(unsigned int sampleRate);
     
@@ -23,9 +17,15 @@ public:
     float Step();
     
 private:
-    struct __OPLL* opll_;
-    int state_;
-    float volumes_[6];
+    // Two volume slots for each of the registers 0x36 to 0x38.
+    static constexpr int kVolumeSlots = 6;
+    
+    OpllDevice opll_;
+    int keyState_ = 0;
+    std::array<float, kVolumeSlots> volumes_{};
+    
+    void SendKeyState();
+    void SendVolume(int slot);
 };
 
 #endif

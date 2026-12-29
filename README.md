@@ -4,6 +4,8 @@
 
 [YM2413](https://ja.wikipedia.org/wiki/YM2413)（OPLL）をエミュレートする VST3 インストゥルメントです。MSX の FM-PAC と Sega Master System で親しまれた音色を、現代の DAW で演奏・オートメーションできます。
 
+[![2001 Honda Jazz, Logue - Canon in D (YM2413 Version) (Official Upload)](https://img.youtube.com/vi/lJUavoZJYSU/hqdefault.jpg)](https://www.youtube.com/watch?v=lJUavoZJYSU)
+
 | プラグイン | 内容                                                                  |
 | ---------- | --------------------------------------------------------------------- |
 | VST2413P   | YM2413 内蔵プリセットを使う 9 音ポリフォニック音源                    |
@@ -30,6 +32,8 @@ VST は Steinberg Media Technologies GmbH の商標です。このプロジェ�
 # VST2413 FM Synthesizer
 
 A VST3 instrument that emulates the [YM2413](https://en.wikipedia.org/wiki/Yamaha_YM2413) (OPLL). It brings the familiar sound of MSX FM-PAC and Sega Master System hardware into a modern DAW, with automatable parameters.
+
+[![2001 Honda Jazz, Logue - Canon in D (YM2413 Version) (Official Upload)](https://img.youtube.com/vi/lJUavoZJYSU/hqdefault.jpg)](https://www.youtube.com/watch?v=lJUavoZJYSU)
 
 | Plug-in  | Purpose                                                           |
 | -------- | ----------------------------------------------------------------- |
