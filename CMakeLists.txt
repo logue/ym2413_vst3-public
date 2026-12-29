@@ -31,5 +31,12 @@ set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VSTGUI_SUPPORT ON CACHE BOOL "" FORCE)
 set(SMTG_CREATE_PLUGIN_LINK OFF CACHE BOOL "" FORCE)
+
+if (UNIX AND NOT APPLE)
+    # VSTGUI looks for the Wayland headers only below CMAKE_FIND_ROOT_PATH, which
+    # the vcpkg toolchain sets to its own directory. Find the system headers first.
+    find_path(WAYLAND_CLIENT_INCLUDE_DIR NAMES wayland-client.h NO_CMAKE_FIND_ROOT_PATH)
+endif()
+
 add_subdirectory("${VST3_SDK_ROOT}" "${CMAKE_BINARY_DIR}/vst3sdk")
 add_subdirectory(vst3)

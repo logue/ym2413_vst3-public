@@ -74,9 +74,9 @@ DMG を作るには `VERSION=1.0.0 bash scripts/package-release-macos.sh` を実
 
 macOS 実機でビルド、SDK validator の通過、DAW での読み込みと動作を確認済みです。配布する場合は、コード署名と公証を行い、Gatekeeper の動作を確認してください。
 
-## Linux（未検証）
+## Linux（DAW では未検証）
 
-Linux でのビルドと動作は確認していません。以下は、VST3 SDK と VSTGUI が必要とするパッケージを基にした Ubuntu 24.04 向けの手順です。必要なものは C++17 対応のコンパイラ、CMake 3.25 以上、vcpkg（`VCPKG_ROOT`）、VSTGUI が使う X11 / Wayland 関連の開発パッケージです。
+Ubuntu 24.04 でビルドと SDK validator の通過を確認済みです。DAW での読み込みと動作は確認していません。以下は Ubuntu 24.04 向けの手順です。必要なものは C++17 対応のコンパイラ、CMake 3.25 以上、vcpkg（`VCPKG_ROOT`）、VSTGUI が使う X11 / Wayland 関連の開発パッケージです。
 
 ### ツールのインストール（apt）
 

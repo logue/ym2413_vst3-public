@@ -74,9 +74,9 @@ To create a DMG, run `VERSION=1.0.0 bash scripts/package-release-macos.sh`.
 
 The build, the SDK validator, and loading and playback in a DAW have been verified on a real Mac. Before distributing a macOS build, sign and notarize it and check Gatekeeper behavior.
 
-## Linux (unverified)
+## Linux (not tested in a DAW)
 
-Building and running on Linux has not been tested. These steps target Ubuntu 24.04 and are based on the packages that the VST3 SDK and VSTGUI require. Requirements are a C++17 compiler, CMake 3.25 or newer, vcpkg (`VCPKG_ROOT`), and the X11 / Wayland development packages used by VSTGUI.
+The build and the SDK validator pass on Ubuntu 24.04. Loading and playing in a DAW has not been tested. These steps are for Ubuntu 24.04. Requirements are a C++17 compiler, CMake 3.25 or newer, vcpkg (`VCPKG_ROOT`), and the X11 / Wayland development packages used by VSTGUI.
 
 ### Installing the tools (apt)
 
