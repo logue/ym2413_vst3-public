@@ -4,6 +4,7 @@
 #include "base/source/fstreamer.h"
 #include "pluginterfaces/vst/ivstevents.h"
 #include "pluginterfaces/vst/ivstparameterchanges.h"
+#include <algorithm>
 
 namespace Steinberg::Vst {
 using namespace Vst2413P;
@@ -23,6 +24,7 @@ tresult PLUGIN_API Vst2413PProcessor::initialize (FUnknown* context) {
 
 tresult PLUGIN_API Vst2413PProcessor::setupProcessing (ProcessSetup& setup) {
     driver_.SetSampleRate (static_cast<unsigned int> (setup.sampleRate));
+    gain_.SetSampleRate (setup.sampleRate);
     return AudioEffect::setupProcessing (setup);
 }
 
@@ -39,7 +41,7 @@ void Vst2413PProcessor::applyParameter (ParamID id, ParamValue value) {
     switch (id) {
         case kInstrument:
             instrument_ = value;
-            driver_.SetProgram (static_cast<SynthDriver::ProgramID> (1 + static_cast<int> (value * 14.0)));
+            driver_.SetProgram (static_cast<SynthDriver::ProgramID> (1 + std::clamp (static_cast<int> (value * 15.0), 0, 14)));
             break;
         case kPitchWheelRange:
             wheelRange_ = value;
@@ -48,6 +50,30 @@ void Vst2413PProcessor::applyParameter (ParamID id, ParamValue value) {
         case kFineTune:
             fineTune_ = value;
             driver_.SetParameter (SynthDriver::kParameterFineTune, static_cast<float> (value));
+            break;
+        case kModulation:
+            driver_.SetModulation (static_cast<float> (value));
+            break;
+        case kHoldPedal:
+            driver_.SetHoldPedal (value >= 0.5);
+            break;
+        case kVibratoRate:
+            driver_.SetVibratoRate (static_cast<float> (value));
+            break;
+        case kPortamentoTime:
+            driver_.SetPortamentoTime (static_cast<float> (value));
+            break;
+        case kPortamento:
+            driver_.SetPortamento (value >= 0.5);
+            break;
+        case kMainVolume:
+            gain_.SetVolume (static_cast<float> (value));
+            break;
+        case kExpression:
+            gain_.SetExpression (static_cast<float> (value));
+            break;
+        case kPitchBend:
+            driver_.SetPitchWheel (static_cast<float> (value * 2.0 - 1.0));
             break;
     }
 }
@@ -65,7 +91,7 @@ void Vst2413PProcessor::applyEvents (IEventList* events) {
 }
 
 void Vst2413PProcessor::render (Sample32* output, int32 frames) {
-    for (int32 i = 0; i < frames; ++i) output[i] = driver_.Step ();
+    for (int32 i = 0; i < frames; ++i) output[i] = gain_.Apply (driver_.Step ());
 }
 
 tresult PLUGIN_API Vst2413PProcessor::process (ProcessData& data) {

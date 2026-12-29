@@ -1,5 +1,6 @@
 #include "Vst2413PController.h"
 #include "Vst2413PIds.h"
+#include "OutputGain.h"
 #include "base/source/fstreamer.h"
 #include "pluginterfaces/base/ustring.h"
 #include <algorithm>
@@ -30,6 +31,14 @@ tresult PLUGIN_API Vst2413PController::initialize (FUnknown* context) {
     parameters.addParameter (instrument);
     parameters.addParameter (STR16 ("Pitch Wheel Range"), STR16 ("st"), 0, .25, ParameterInfo::kCanAutomate, kPitchWheelRange);
     parameters.addParameter (STR16 ("Fine Tune"), STR16 ("cent"), 0, .5, ParameterInfo::kCanAutomate, kFineTune);
+    parameters.addParameter (STR16 ("Modulation"), nullptr, 0, 0, ParameterInfo::kCanAutomate, kModulation);
+    parameters.addParameter (STR16 ("Pitch Bend"), nullptr, 0, .5, ParameterInfo::kCanAutomate, Vst2413P::kPitchBend);
+    parameters.addParameter (STR16 ("Main Volume"), nullptr, 0, OutputGain::kDefaultVolume, ParameterInfo::kCanAutomate, kMainVolume);
+    parameters.addParameter (STR16 ("Expression"), nullptr, 0, 1, ParameterInfo::kCanAutomate, kExpression);
+    parameters.addParameter (STR16 ("Hold Pedal"), nullptr, 1, 0, ParameterInfo::kCanAutomate, kHoldPedal);
+    parameters.addParameter (STR16 ("Modulation Rate"), nullptr, 0, .5, ParameterInfo::kCanAutomate, kVibratoRate);
+    parameters.addParameter (STR16 ("Portamento Time"), nullptr, 0, 0, ParameterInfo::kCanAutomate, kPortamentoTime);
+    parameters.addParameter (STR16 ("Portamento"), nullptr, 1, 0, ParameterInfo::kCanAutomate, kPortamento);
     return kResultOk;
 }
 
@@ -64,6 +73,23 @@ tresult PLUGIN_API Vst2413PController::getParamValueByString (
     value = tag == kPitchWheelRange ? parsed / 12.0 : parsed / 100.0 + 0.5;
     value = std::clamp (value, 0.0, 1.0);
     return kResultTrue;
+}
+
+tresult PLUGIN_API Vst2413PController::getMidiControllerAssignment (
+    int32 busIndex, int16 /*channel*/, CtrlNumber midiControllerNumber, ParamID& id) {
+    if (busIndex != 0) return kResultFalse;
+    switch (midiControllerNumber) {
+        case kCtrlModWheel: id = kModulation; return kResultTrue;
+        case kCtrlPortaTime: id = kPortamentoTime; return kResultTrue;
+        case kCtrlPortaOnOff: id = kPortamento; return kResultTrue;
+        case kCtrlVolume: id = kMainVolume; return kResultTrue;
+        case kCtrlExpression: id = kExpression; return kResultTrue;
+        case kCtrlSustainOnOff: id = kHoldPedal; return kResultTrue;
+        case kCtrlVibratoRate: id = kVibratoRate; return kResultTrue;
+        case kCtrlSoundVariation: id = kInstrument; return kResultTrue;
+        case Steinberg::Vst::kPitchBend: id = Vst2413P::kPitchBend; return kResultTrue;
+        default: return kResultFalse;
+    }
 }
 
 IPlugView* PLUGIN_API Vst2413PController::createView (const char* name) {

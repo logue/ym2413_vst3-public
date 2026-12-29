@@ -2,6 +2,7 @@
 
 #include "public.sdk/source/vst/vstaudioeffect.h"
 #include "SynthDriver.h"
+#include "OutputGain.h"
 
 namespace Steinberg::Vst {
 
@@ -24,6 +25,7 @@ private:
     void render (Sample32* output, int32 frames);
 
     SynthDriver driver_ {44100};
+    OutputGain gain_;
     ParamValue instrument_ {0.};
     ParamValue wheelRange_ {0.25};
     ParamValue fineTune_ {0.5};

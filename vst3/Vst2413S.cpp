@@ -27,6 +27,7 @@ tresult PLUGIN_API Vst2413SProcessor::initialize (FUnknown* context) {
 
 tresult PLUGIN_API Vst2413SProcessor::setupProcessing (ProcessSetup& setup) {
     driver_.SetSampleRate (static_cast<unsigned int> (setup.sampleRate));
+    gain_.SetSampleRate (setup.sampleRate);
     return AudioEffect::setupProcessing (setup);
 }
 
@@ -39,16 +40,67 @@ tresult PLUGIN_API Vst2413SProcessor::canProcessSampleSize (int32 sampleSize) {
     return sampleSize == kSample32 ? kResultOk : kResultFalse;
 }
 
+void Vst2413SProcessor::selectPreset (int32 index) {
+    // Hosts may resend the current value: keep the edits made since the selection.
+    if (index == preset_) return;
+    preset_ = index;
+    if (index == 0) return;
+    const auto preset = SynthDriver::GetPresetParameters (static_cast<SynthDriver::ProgramID> (index));
+    for (ParamID id = 0; id < kParameterCount; ++id)
+        if (SynthDriver::IsProgramParameter (static_cast<SynthDriver::ParameterID> (id)))
+            setParameter (id, preset[id]);
+}
+
 void Vst2413SProcessor::setParameter (ParamID id, ParamValue value) {
+    if (id == kPreset) {
+        selectPreset (presetIndex (value));
+        return;
+    }
+    if (id == kModulation) {
+        driver_.SetModulation (static_cast<float> (value));
+        return;
+    }
+    if (id == kPitchBend) {
+        driver_.SetPitchWheel (static_cast<float> (value * 2.0 - 1.0));
+        return;
+    }
+    if (id == kHoldPedal) {
+        driver_.SetHoldPedal (value >= 0.5);
+        return;
+    }
+    if (id == kVibratoRate) {
+        driver_.SetVibratoRate (static_cast<float> (value));
+        return;
+    }
+    if (id == kPortamentoTime) {
+        driver_.SetPortamentoTime (static_cast<float> (value));
+        return;
+    }
+    if (id == kPortamento) {
+        driver_.SetPortamento (value >= 0.5);
+        return;
+    }
+    if (id == kMainVolume) {
+        gain_.SetVolume (static_cast<float> (value));
+        return;
+    }
+    if (id == kExpression) {
+        gain_.SetExpression (static_cast<float> (value));
+        return;
+    }
     if (id >= kParameterCount) return;
     values_[id] = value;
     driver_.SetParameter (static_cast<SynthDriver::ParameterID> (id), static_cast<float> (value));
 }
 
 tresult PLUGIN_API Vst2413SProcessor::process (ProcessData& data) {
-    if (data.inputParameterChanges) {
-        for (int32 i = 0; i < data.inputParameterChanges->getParameterCount (); ++i) {
-            if (auto* queue = data.inputParameterChanges->getParameterData (i)) {
+    if (auto* changes = data.inputParameterChanges) {
+        // Select the preset first so that it does not overwrite patch parameters
+        // changed in the same block.
+        for (const bool presetPass : {true, false}) {
+            for (int32 i = 0; i < changes->getParameterCount (); ++i) {
+                auto* queue = changes->getParameterData (i);
+                if (!queue || (queue->getParameterId () == kPreset) != presetPass) continue;
                 int32 offset = 0; ParamValue value = 0.;
                 if (queue->getPointCount () > 0 &&
                     queue->getPoint (queue->getPointCount () - 1, offset, value) == kResultTrue)
@@ -69,7 +121,7 @@ tresult PLUGIN_API Vst2413SProcessor::process (ProcessData& data) {
     }
     if (data.numOutputs < 1 || !data.outputs[0].channelBuffers32) return kResultOk;
     auto* output = data.outputs[0].channelBuffers32[0];
-    for (int32 i = 0; i < data.numSamples; ++i) output[i] = driver_.Step ();
+    for (int32 i = 0; i < data.numSamples; ++i) output[i] = gain_.Apply (driver_.Step ());
     data.outputs[0].silenceFlags = 0;
     return kResultOk;
 }
@@ -86,6 +138,10 @@ tresult PLUGIN_API Vst2413SProcessor::setState (IBStream* state) {
         if (!stream.readFloat (value)) break;
         setParameter (id, value);
     }
+    // Only the selection is restored, as the patch may have been edited since.
+    float preset = 0.f;
+    if (!stream.readFloat (preset)) preset = 0.f; // saved by an older version
+    preset_ = presetIndex (preset);
     return kResultOk;
 }
 
@@ -93,6 +149,7 @@ tresult PLUGIN_API Vst2413SProcessor::getState (IBStream* state) {
     IBStreamer stream (state, kLittleEndian);
     for (const auto value : values_)
         if (!stream.writeFloat (static_cast<float> (value))) return kResultFalse;
+    if (!stream.writeFloat (static_cast<float> (preset_) / (kPresetCount - 1))) return kResultFalse;
     return kResultOk;
 }
 }

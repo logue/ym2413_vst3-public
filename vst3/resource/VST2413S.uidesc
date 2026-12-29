@@ -51,11 +51,14 @@
     <control-tag name="KSR1" tag="23"/>
     <control-tag name="KSL0" tag="24"/>
     <control-tag name="KSL1" tag="25"/>
+    <control-tag name="Preset" tag="2000"/>
   </control-tags>
 
   <template class="CViewContainer" name="view" background-color="Case" background-color-draw-style="filled and stroked" mouse-enabled="true" origin="0, 0" size="820, 730" transparent="false">
     <view class="CTextLabel" title="VST2413" back-color="Case Edge" font="~ NormalFontVeryBig" font-color="Accent" frame-width="0" mouse-enabled="false" origin="18, 14" size="784, 42" style-no-frame="true" text-alignment="left" text-inset="14, 0" transparent="false"/>
     <view class="CTextLabel" title="YM2413 S / MSX MODE" back-color="Case Edge" font="~ NormalFontSmaller" font-color="Muted" frame-width="0" mouse-enabled="false" origin="590, 23" size="195, 24" style-no-frame="true" text-alignment="right" transparent="true"/>
+    <view class="CTextLabel" title="PRESET" back-color="Case Edge" font="~ NormalFontSmaller" font-color="Muted" frame-width="0" mouse-enabled="false" origin="230, 23" size="60, 24" style-no-frame="true" text-alignment="right" transparent="true"/>
+    <view class="COptionMenu" control-tag="Preset" tooltip="Preset" back-color="Screen" default-value="0" font="~ NormalFontSmall" font-color="LCD" frame-color="Panel Light" frame-width="1" menu-check-style="true" menu-popup-style="true" origin="300, 22" round-rect-radius="3" size="220, 26" style-round-rect="true" text-alignment="left" text-inset="10, 0" transparent="false" wheel-inc-value="0.0666667"/>
 
     <!-- Operator-independent patch parameters. -->
     <view class="CViewContainer" background-color="Panel" background-color-draw-style="filled and stroked" frame-color="Panel Light" frame-width="1" origin="18, 68" size="784, 120" transparent="false">
