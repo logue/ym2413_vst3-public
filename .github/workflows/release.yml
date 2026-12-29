@@ -1,0 +1,187 @@
+# Builds the plug-ins for Windows, macOS and Linux, and publishes them as a
+# GitHub release when a version tag such as 1.2.0 or v1.2.0 is pushed.
+# Tags with a suffix (1.2.0-beta.1) become pre-releases.
+#
+# Pull requests that touch the build, and manual runs, only build the packages;
+# they can be downloaded from the workflow run.
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+*'
+      - v[0-9]+.[0-9]+.[0-9]+*
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - scripts/**
+      - source/**
+      - vst3/**
+      - ports/**
+      - CMakeLists.txt
+      - vcpkg*.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  # Never interrupt a run that may be publishing a release.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Pinned so that a release can be rebuilt with the same tools.
+  VCPKG_COMMIT: dc0f219e397cea305777b0f86782fbcdb7ac8850
+
+jobs:
+  # The packages include the documentation site.
+  docs:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$REF_TYPE" == tag ]]; then version="${REF_NAME#v}"; else version="dev-${GITHUB_SHA::7}"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.31.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build:docs
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs
+          path: docs
+          if-no-files-found: error
+
+  # The SDK's validator runs as part of each build and fails it on an error.
+  build:
+    needs: docs
+    strategy:
+      # Report the result of every system even if one fails.
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-2025-vs2026
+          - name: macos
+            # The Apple silicon runners are often out of capacity. The build is
+            # universal either way.
+            os: macos-26-intel
+          - name: linux
+            os: ubuntu-24.04
+    name: build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.docs.outputs.version }}
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs
+          path: docs
+
+      - name: Install packages
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git curl zip unzip tar pkg-config \
+            libx11-dev libx11-xcb-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libfontconfig1-dev libcairo2-dev libfreetype6-dev \
+            libpango1.0-dev libwayland-dev wayland-protocols libgtkmm-3.0-dev libsqlite3-dev
+
+      - name: Set up vcpkg
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/vcpkg"
+          git init -q "$root"
+          git -C "$root" fetch -q --depth 1 https://github.com/microsoft/vcpkg.git "$VCPKG_COMMIT"
+          git -C "$root" checkout -q FETCH_HEAD
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            (cd "$root" && ./bootstrap-vcpkg.bat -disableMetrics)
+          else
+            "$root/bootstrap-vcpkg.sh" -disableMetrics
+          fi
+          echo "VCPKG_ROOT=$root" >> "$GITHUB_ENV"
+
+      - name: Build and package (Windows)
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          ./scripts/build-windows.ps1
+          ./scripts/package-release.ps1 -Version $env:VERSION
+
+      - name: Build and package (macOS)
+        if: matrix.name == 'macos'
+        run: |
+          bash scripts/build-macos.sh
+          bash scripts/package-release-macos.sh
+
+      - name: Build and package (Linux)
+        if: matrix.name == 'linux'
+        run: |
+          bash scripts/build-linux.sh
+          bash scripts/package-release-linux.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.name }}
+          path: |
+            dist/*.zip
+            dist/*.dmg
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  # Runs only when all three builds have succeeded.
+  release:
+    needs: [docs, build]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.docs.outputs.version }}
+        run: |
+          (cd dist && sha256sum -- * > SHA256SUMS.txt)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            exit
+          fi
+          cat > notes.md <<'NOTES'
+          - **Windows** (x86_64): ZIP
+          - **macOS** (Apple silicon / Intel): DMG. The plug-ins are not code-signed or notarized.
+          - **Linux** (x86_64, built on Ubuntu 24.04): tar.gz. Passes the VST3 validator, but has not been tested in a DAW.
+          NOTES
+          flags=()
+          if [[ "$VERSION" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$TAG" dist/* --verify-tag --title "$TAG" --notes-file notes.md --generate-notes "${flags[@]}"

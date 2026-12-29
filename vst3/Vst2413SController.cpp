@@ -4,6 +4,7 @@
 #include "SynthDriver.h"
 #include "base/source/fstreamer.h"
 #include "pluginterfaces/base/ustring.h"
+#include "pluginterfaces/vst/ivstcomponent.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -198,6 +199,13 @@ tresult PLUGIN_API Vst2413SController::getParamValueByString (
     else if (tag == kWheelRange) value = parsed / 12.0;
     else value = parsed / 100.0 + 0.5;
     value = std::clamp (value, 0.0, 1.0);
+    return kResultTrue;
+}
+
+tresult PLUGIN_API Vst2413SController::getUnitByBus (
+    MediaType type, BusDirection dir, int32 busIndex, int32 /*channel*/, UnitID& unitId) {
+    if (type != kEvent || dir != kInput || busIndex != 0) return kResultFalse;
+    unitId = kRootUnitId;
     return kResultTrue;
 }
 

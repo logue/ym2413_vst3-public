@@ -12,4 +12,15 @@ git remote get-url origin
 git ls-files
 ```
 
+## タグによる自動リリース
+
+`1.2.0`（または `v1.2.0`）形式のタグをプッシュすると、GitHub Actions（`.github/workflows/release.yml`）が Windows、macOS、Linux 版をビルドし、パッケージを添付したリリースを公開します。いずれかの OS でビルドまたは VST3 validator が失敗した場合は公開しません。`1.2.0-beta.1` のような接尾辞付きのタグはプレリリースになります。
+
+DAW での確認は自動化されないため、タグを付ける前に上のチェックリストを済ませてください。
+
+```bash
+git tag 1.2.0
+git push origin 1.2.0
+```
+
 これは法的助言ではありません。商号、配布地域、商用サポート、署名証明書など固有の条件がある場合は、公開前に専門家へ確認してください。

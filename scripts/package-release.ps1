@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Version = '1.0.0',
+    [string]$Version = '1.1.0',
     [ValidateSet('Release', 'Debug')]
     [string]$Configuration = 'Release',
     [string]$BuildDir = (Join-Path $PSScriptRoot '..\build'),

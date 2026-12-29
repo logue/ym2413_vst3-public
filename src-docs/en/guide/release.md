@@ -12,4 +12,15 @@ git remote get-url origin
 git ls-files
 ```
 
+## Automatic release by tag
+
+Pushing a tag such as `1.2.0` (or `v1.2.0`) makes GitHub Actions (`.github/workflows/release.yml`) build the Windows, macOS and Linux versions and publish a release with the packages attached. Nothing is published if the build or the VST3 validator fails on any OS. Tags with a suffix, such as `1.2.0-beta.1`, become pre-releases.
+
+Checks in a DAW are not automated, so complete the checklist above before tagging.
+
+```bash
+git tag 1.2.0
+git push origin 1.2.0
+```
+
 This checklist is not legal advice. Consult a qualified professional before release if your trade name, distribution territory, commercial support, or signing certificate imposes additional requirements.

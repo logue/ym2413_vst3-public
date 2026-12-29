@@ -1,6 +1,6 @@
 {
   "name": "ym2413_vst3_public",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "homepage": "https://github.com/logue/ym2413_vst3-public",
   "bugs": {
@@ -37,6 +37,7 @@
     "build:docs": "rs doc build",
     "build:macos": "sh ./scripts/build-macos.sh",
     "build:windows": "ps ./scripts/build-windows.ps1",
+    "build:linux": "sh ./scripts/build-linux.sh",
     "dev": "rs doc dev",
     "format": "rs fmt --write .",
     "lint": "rs lint",
@@ -54,7 +55,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint-config-prettier": "^10.2.0",
-    "prettier-plugin-yaml": "^1.4.3",
+    "prettier-plugin-yaml": "^1.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rspress-plugin-katex": "^1.0.1",

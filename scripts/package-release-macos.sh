@@ -3,11 +3,11 @@
 # legal notices and docs, and a shortcut to the VST3 plug-in folder so users
 # can install by drag & drop.
 #
-# Usage: VERSION=1.0.0 bash scripts/package-release-macos.sh
+# Usage: VERSION=1.1.0 bash scripts/package-release-macos.sh
 set -euo pipefail
 
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
-version="${VERSION:-1.0.0}"
+version="${VERSION:-1.1.0}"
 configuration="${CONFIGURATION:-Release}"
 build_dir="${BUILD_DIR:-$project_root/build}"
 output_dir="${OUTPUT_DIR:-$project_root/dist}"

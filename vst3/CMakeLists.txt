@@ -84,3 +84,14 @@ smtg_target_add_plugin_resources(vst2413s
     RESOURCES
         resource/VST2413S.uidesc
         resource/THIRD_PARTY_NOTICES.txt)
+
+if (UNIX AND NOT APPLE)
+    # On Linux the SDK copies a resource shared by several plug-ins only to the
+    # first one, so copy the notices to every bundle here.
+    foreach (target IN ITEMS vst2413p vst2413r vst2413s)
+        add_custom_command(TARGET ${target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${CMAKE_CURRENT_SOURCE_DIR}/resource/THIRD_PARTY_NOTICES.txt
+                $<TARGET_FILE_DIR:${target}>/../Resources/THIRD_PARTY_NOTICES.txt)
+    endforeach()
+endif()

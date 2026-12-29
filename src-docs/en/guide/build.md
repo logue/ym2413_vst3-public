@@ -41,7 +41,7 @@ From **Developer PowerShell for VS 2026**:
 The generated bundles are `build\VST3\Release\VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory. To create a ZIP that does not contain the SDK:
 
 ```powershell
-.\scripts\package-release.ps1 -Version 1.0.0
+.\scripts\package-release.ps1 -Version 1.1.0
 ```
 
 ## macOS
@@ -70,13 +70,13 @@ bash scripts/install-macos.sh
 
 The generated bundles are `build/VST3/Release/VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`.
 
-To create a DMG, run `VERSION=1.0.0 bash scripts/package-release-macos.sh`.
+To create a DMG, run `VERSION=1.1.0 bash scripts/package-release-macos.sh`.
 
 The build, the SDK validator, and loading and playback in a DAW have been verified on a real Mac. Before distributing a macOS build, sign and notarize it and check Gatekeeper behavior.
 
-## Linux (unverified)
+## Linux (not tested in a DAW)
 
-Building and running on Linux has not been tested. These steps target Ubuntu 24.04 and are based on the packages that the VST3 SDK and VSTGUI require. Requirements are a C++17 compiler, CMake 3.25 or newer, vcpkg (`VCPKG_ROOT`), and the X11 / Wayland development packages used by VSTGUI.
+The build and the SDK validator pass on Ubuntu 24.04. Loading and playing in a DAW has not been tested. These steps are for Ubuntu 24.04. Requirements are a C++17 compiler, CMake 3.25 or newer, vcpkg (`VCPKG_ROOT`), and the X11 / Wayland development packages used by VSTGUI.
 
 ### Installing the tools (apt)
 
@@ -85,7 +85,7 @@ sudo apt-get update
 sudo apt-get install -y build-essential cmake git curl zip unzip tar pkg-config \
   libx11-dev libx11-xcb-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev \
   libxkbcommon-dev libxkbcommon-x11-dev libfontconfig1-dev libcairo2-dev libfreetype6-dev \
-  libpango1.0-dev libwayland-dev wayland-protocols
+  libpango1.0-dev libwayland-dev wayland-protocols libgtkmm-3.0-dev libsqlite3-dev
 git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
 ~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
 echo 'export VCPKG_ROOT="$HOME/vcpkg"' >> ~/.bashrc
@@ -94,13 +94,8 @@ export VCPKG_ROOT="$HOME/vcpkg"
 
 ### Building
 
-There is no helper script for Linux, so run CMake directly:
-
 ```bash
-cmake -S . -B build \
-  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-  -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel --target vst2413p vst2413r vst2413s
+bash scripts/build-linux.sh
 ```
 
 The generated bundles are `build/VST3/Release/VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory. To install them for the current user, copy them to `~/.vst3/`:

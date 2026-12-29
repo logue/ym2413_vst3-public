@@ -41,7 +41,7 @@ C:\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 生成物は `build\VST3\Release\VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。SDK を含めない ZIP を作るには:
 
 ```powershell
-.\scripts\package-release.ps1 -Version 1.0.0
+.\scripts\package-release.ps1 -Version 1.1.0
 ```
 
 ## macOS
@@ -70,13 +70,13 @@ bash scripts/install-macos.sh
 
 生成物は `build/VST3/Release/VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。
 
-DMG を作るには `VERSION=1.0.0 bash scripts/package-release-macos.sh` を実行します。
+DMG を作るには `VERSION=1.1.0 bash scripts/package-release-macos.sh` を実行します。
 
 macOS 実機でビルド、SDK validator の通過、DAW での読み込みと動作を確認済みです。配布する場合は、コード署名と公証を行い、Gatekeeper の動作を確認してください。
 
-## Linux（未検証）
+## Linux（DAW では未検証）
 
-Linux でのビルドと動作は確認していません。以下は、VST3 SDK と VSTGUI が必要とするパッケージを基にした Ubuntu 24.04 向けの手順です。必要なものは C++17 対応のコンパイラ、CMake 3.25 以上、vcpkg（`VCPKG_ROOT`）、VSTGUI が使う X11 / Wayland 関連の開発パッケージです。
+Ubuntu 24.04 でビルドと SDK validator の通過を確認済みです。DAW での読み込みと動作は確認していません。以下は Ubuntu 24.04 向けの手順です。必要なものは C++17 対応のコンパイラ、CMake 3.25 以上、vcpkg（`VCPKG_ROOT`）、VSTGUI が使う X11 / Wayland 関連の開発パッケージです。
 
 ### ツールのインストール（apt）
 
@@ -85,7 +85,7 @@ sudo apt-get update
 sudo apt-get install -y build-essential cmake git curl zip unzip tar pkg-config \
   libx11-dev libx11-xcb-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev \
   libxkbcommon-dev libxkbcommon-x11-dev libfontconfig1-dev libcairo2-dev libfreetype6-dev \
-  libpango1.0-dev libwayland-dev wayland-protocols
+  libpango1.0-dev libwayland-dev wayland-protocols libgtkmm-3.0-dev libsqlite3-dev
 git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
 ~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
 echo 'export VCPKG_ROOT="$HOME/vcpkg"' >> ~/.bashrc
@@ -94,13 +94,8 @@ export VCPKG_ROOT="$HOME/vcpkg"
 
 ### ビルド
 
-Linux 用のスクリプトはないため、CMake を直接実行します。
-
 ```bash
-cmake -S . -B build \
-  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-  -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel --target vst2413p vst2413r vst2413s
+bash scripts/build-linux.sh
 ```
 
 生成物は `build/VST3/Release/VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。現在のユーザーに入れるには、`~/.vst3/` へコピーします。
