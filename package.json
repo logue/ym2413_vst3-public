@@ -37,6 +37,7 @@
     "build:docs": "rs doc build",
     "build:macos": "sh ./scripts/build-macos.sh",
     "build:windows": "ps ./scripts/build-windows.ps1",
+    "build:linux": "sh ./scripts/build-linux.sh",
     "dev": "rs doc dev",
     "format": "rs fmt --write .",
     "lint": "rs lint",

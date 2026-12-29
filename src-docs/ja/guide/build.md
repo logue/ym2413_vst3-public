@@ -94,13 +94,8 @@ export VCPKG_ROOT="$HOME/vcpkg"
 
 ### ビルド
 
-Linux 用のスクリプトはないため、CMake を直接実行します。
-
 ```bash
-cmake -S . -B build \
-  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-  -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel --target vst2413p vst2413r vst2413s
+bash scripts/build-linux.sh
 ```
 
 生成物は `build/VST3/Release/VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。現在のユーザーに入れるには、`~/.vst3/` へコピーします。

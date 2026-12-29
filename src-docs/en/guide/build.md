@@ -94,13 +94,8 @@ export VCPKG_ROOT="$HOME/vcpkg"
 
 ### Building
 
-There is no helper script for Linux, so run CMake directly:
-
 ```bash
-cmake -S . -B build \
-  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-  -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel --target vst2413p vst2413r vst2413s
+bash scripts/build-linux.sh
 ```
 
 The generated bundles are `build/VST3/Release/VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory. To install them for the current user, copy them to `~/.vst3/`:
