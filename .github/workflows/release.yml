@@ -81,7 +81,9 @@ jobs:
           - name: windows
             os: windows-2025-vs2026
           - name: macos
-            os: macos-26
+            # The Apple silicon runners are often out of capacity. The build is
+            # universal either way.
+            os: macos-26-intel
           - name: linux
             os: ubuntu-24.04
     name: build (${{ matrix.name }})
