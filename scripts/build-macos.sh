@@ -31,6 +31,17 @@ cmake -S "$project_root" -B "$build_dir" \
   -DCMAKE_BUILD_TYPE="$configuration" \
   -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
   ${extra_args[@]+"${extra_args[@]}"}
+
+# CMake does not rebuild precompiled headers when the compiler is updated, and
+# clang rejects those built by another version. Clean the build in that case.
+compiler_stamp="$build_dir/.compiler-version"
+compiler_version="$("${CXX:-c++}" --version)"
+if [[ "$(cat "$compiler_stamp" 2>/dev/null || true)" != "$compiler_version" ]]; then
+  echo "New build directory or updated compiler; cleaning previous build products."
+  cmake --build "$build_dir" --config "$configuration" --target clean
+  printf '%s\n' "$compiler_version" > "$compiler_stamp"
+fi
+
 cmake --build "$build_dir" --config "$configuration" --target vst2413p vst2413r vst2413s
 
 echo "Built bundles: $build_dir/VST3/$configuration"
