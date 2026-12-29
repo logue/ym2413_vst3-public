@@ -1,8 +1,10 @@
 # Automation and saving
 
-P and S parameters are available to Cubase automation. Select a parameter on a track automation lane, then write or draw its movement. Plug-in state is stored in the Cubase project and host presets.
+P, S and R parameters are available to Cubase automation. Select a parameter on a track automation lane, then write or draw its movement. Plug-in state is stored in the Cubase project and host presets.
 
 Automating user-patch parameters changes every currently sounding VST2413S voice. Use separate plug-in instances when you need independent patches.
+
+See [MIDI controllers](./midi) for control by MIDI CC and pitch bend.
 
 ## References
 

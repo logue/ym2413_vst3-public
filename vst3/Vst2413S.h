@@ -2,6 +2,7 @@
 
 #include "public.sdk/source/vst/vstaudioeffect.h"
 #include "SynthDriver.h"
+#include "OutputGain.h"
 #include "Vst2413SIds.h"
 #include <array>
 
@@ -19,7 +20,10 @@ public:
     tresult PLUGIN_API getState (IBStream* state) SMTG_OVERRIDE;
 private:
     void setParameter (ParamID id, ParamValue value);
+    void selectPreset (int32 index);
     SynthDriver driver_ {44100};
+    OutputGain gain_;
     std::array<ParamValue, Vst2413S::kParameterCount> values_ {};
+    int32 preset_ {0};
 };
 }

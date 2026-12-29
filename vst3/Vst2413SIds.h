@@ -12,4 +12,29 @@ enum ParamIds : ParamID {
     kWheelRange, kFineTune, kEG0, kEG1, kKSR0, kKSR1, kKSL0, kKSL1,
     kParameterCount
 };
+
+// Preset selector, also used as the program list ID. 0 is "User", which leaves the
+// patch as it is; the others copy a preset of the chip to the patch parameters.
+enum PresetIds : ParamID {
+    kPreset = 2000,
+};
+constexpr int32 kPresetCount = 16;
+
+inline int32 presetIndex (ParamValue value) {
+    const auto index = static_cast<int32> (value * kPresetCount);
+    return index < 0 ? 0 : index >= kPresetCount ? kPresetCount - 1 : index;
+}
+
+// Live MIDI controllers. They are not part of the saved state, so their IDs are
+// kept apart from the parameters above.
+enum PerformanceParamIds : ParamID {
+    kModulation = 1000,
+    kPitchBend = 1001,
+    kMainVolume = 1002,
+    kExpression = 1003,
+    kHoldPedal = 1004,
+    kVibratoRate = 1005,
+    kPortamentoTime = 1006,
+    kPortamento = 1007,
+};
 }

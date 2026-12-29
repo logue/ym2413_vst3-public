@@ -1,6 +1,7 @@
 #include "Vst2413R.h"
 #include "Vst2413RIds.h"
 #include "pluginterfaces/vst/ivstevents.h"
+#include "pluginterfaces/vst/ivstparameterchanges.h"
 
 namespace Steinberg::Vst {
 Vst2413RProcessor::Vst2413RProcessor () { setControllerClass (Vst2413R::ControllerUID); }
@@ -15,6 +16,7 @@ tresult PLUGIN_API Vst2413RProcessor::initialize (FUnknown* context) {
 
 tresult PLUGIN_API Vst2413RProcessor::setupProcessing (ProcessSetup& setup) {
     driver_.SetSampleRate (static_cast<unsigned int> (setup.sampleRate));
+    gain_.SetSampleRate (setup.sampleRate);
     return AudioEffect::setupProcessing (setup);
 }
 
@@ -28,6 +30,20 @@ tresult PLUGIN_API Vst2413RProcessor::canProcessSampleSize (int32 sampleSize) {
 }
 
 tresult PLUGIN_API Vst2413RProcessor::process (ProcessData& data) {
+    if (data.inputParameterChanges) {
+        for (int32 i = 0; i < data.inputParameterChanges->getParameterCount (); ++i) {
+            if (auto* queue = data.inputParameterChanges->getParameterData (i)) {
+                int32 offset = 0; ParamValue value = 0.;
+                if (queue->getPointCount () < 1 ||
+                    queue->getPoint (queue->getPointCount () - 1, offset, value) != kResultTrue)
+                    continue;
+                if (queue->getParameterId () == Vst2413R::kMainVolume)
+                    gain_.SetVolume (static_cast<float> (value));
+                else if (queue->getParameterId () == Vst2413R::kExpression)
+                    gain_.SetExpression (static_cast<float> (value));
+            }
+        }
+    }
     if (data.inputEvents) {
         for (int32 i = 0; i < data.inputEvents->getEventCount (); ++i) {
             Event event {};
@@ -41,7 +57,7 @@ tresult PLUGIN_API Vst2413RProcessor::process (ProcessData& data) {
     }
     if (data.numOutputs < 1 || !data.outputs[0].channelBuffers32) return kResultOk;
     auto* output = data.outputs[0].channelBuffers32[0];
-    for (int32 i = 0; i < data.numSamples; ++i) output[i] = driver_.Step ();
+    for (int32 i = 0; i < data.numSamples; ++i) output[i] = gain_.Apply (driver_.Step ());
     data.outputs[0].silenceFlags = 0;
     return kResultOk;
 }

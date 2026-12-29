@@ -2,6 +2,7 @@
 
 #include "public.sdk/source/vst/vstaudioeffect.h"
 #include "RhythmDriver.h"
+#include "OutputGain.h"
 
 namespace Steinberg::Vst {
 class Vst2413RProcessor final : public AudioEffect {
@@ -17,5 +18,6 @@ public:
     tresult PLUGIN_API getState (IBStream*) SMTG_OVERRIDE { return kResultOk; }
 private:
     RhythmDriver driver_ {44100};
+    OutputGain gain_;
 };
 }

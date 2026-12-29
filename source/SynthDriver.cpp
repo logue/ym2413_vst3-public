@@ -1,4 +1,5 @@
 #include "SynthDriver.h"
+#include "emu2413/emu2413.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -28,19 +29,32 @@ namespace {
     
     constexpr int kSemitonesPerOctave = 12;
     constexpr int kMaxLevelDb = 45;
+    constexpr int kMaxFNumber = 0x1ff;
+    constexpr int kMaxBlock = 7;
     
-    // Parameter conversion
+    // Modulation vibrato. The rate is that of the vibrato built into the chip.
+    constexpr float kTwoPi = 6.28318531f;
+    constexpr float kVibratoRateHz = 6.4f;
+    constexpr float kVibratoMaxDepth = 0.5f; // semitones
+    
+    constexpr float kMaxPortamentoSeconds = 2.0f;
+    
+    // Interval of the pitch updates for the vibrato and the portamento.
+    constexpr int kPitchUpdateInterval = 64; // samples
+    
+    // Parameter conversion. Rounded to the nearest register value, which is also
+    // the value shown by the plug-in.
     
     constexpr int Scale(float value, int max) noexcept {
-        return static_cast<int>(value * max);
+        return static_cast<int>(value * max + 0.5f);
     }
     
     constexpr int ScaleInverted(float value, int max) noexcept {
-        return static_cast<int>((1.0f - value) * max);
+        return static_cast<int>((1.0f - value) * max + 0.5f);
     }
     
     constexpr bool IsOn(float value) noexcept {
-        return !(value < 0.5f);
+        return value > 0.0f;
     }
     
     constexpr int Flag(float value, int bit) noexcept {
@@ -55,13 +69,20 @@ namespace {
     }
     
     constexpr int NoteToBlock(int note) {
-        return std::clamp((note - 9) / kSemitonesPerOctave, 0, 7);
+        return std::clamp((note - 9) / kSemitonesPerOctave, 0, kMaxBlock);
     }
     
-    int CalculateBlockAndFNumber(int note, const Parameters& parameters, float wheel) {
+    int CalculateBlockAndFNumber(int note, const Parameters& parameters, float wheel, float offset) {
         const int range = Scale(parameters[SynthDriver::kParameterWheelRange], kSemitonesPerOctave);
         const float tune = parameters[SynthDriver::kParameterFineTune] - 0.5f;
-        return (NoteToBlock(note) << 9) + CalculateFNumber(note, wheel * range + tune);
+        int block = NoteToBlock(note);
+        int fNumber = CalculateFNumber(note, wheel * range + tune + offset);
+        // A wide upward bend can exceed the 9-bit F-number: move up an octave.
+        if (fNumber > kMaxFNumber && block < kMaxBlock) {
+            fNumber /= 2;
+            ++block;
+        }
+        return (block << 9) + std::min(fNumber, kMaxFNumber);
     }
     
     // Channel control
@@ -145,7 +166,8 @@ namespace {
 
 SynthDriver::SynthDriver(unsigned int sampleRate)
 :   opll_(sampleRate),
-    parameters_(MakeDefaultParameters())
+    parameters_(MakeDefaultParameters()),
+    sampleRate_(static_cast<float>(sampleRate))
 {
     SendUserProgram(opll_, parameters_);
 }
@@ -154,11 +176,12 @@ SynthDriver::SynthDriver(unsigned int sampleRate)
 
 void SynthDriver::SetSampleRate(unsigned int sampleRate) {
     opll_.SetSampleRate(sampleRate);
+    sampleRate_ = static_cast<float>(sampleRate);
 }
 
 // Program
 
-SynthDriver::String SynthDriver::GetProgramName(ProgramID id) const {
+SynthDriver::String SynthDriver::GetProgramName(ProgramID id) {
     static constexpr std::array<const char*, kPrograms> names{
         "User",
         "Violin",
@@ -180,22 +203,58 @@ SynthDriver::String SynthDriver::GetProgramName(ProgramID id) const {
     return names[id];
 }
 
+std::array<float, SynthDriver::kParameters> SynthDriver::GetPresetParameters(ProgramID id) {
+    std::array<OPLL_PATCH, 2> patch{};
+    OPLL_getDefaultPatch(OPLL_2413_TONE, id, patch.data());
+    
+    const auto normalize = [](e_uint32 value, int max) { return static_cast<float>(value) / max; };
+    Parameters parameters = MakeDefaultParameters();
+    for (int op = 0; op < 2; ++op) {
+        const OPLL_PATCH& source = patch[op];
+        parameters[kParameterAR0 + op] = 1.0f - normalize(source.AR, kMax4Bit);
+        parameters[kParameterDR0 + op] = 1.0f - normalize(source.DR, kMax4Bit);
+        parameters[kParameterSL0 + op] = 1.0f - normalize(source.SL, kMax4Bit);
+        parameters[kParameterRR0 + op] = 1.0f - normalize(source.RR, kMax4Bit);
+        parameters[kParameterMUL0 + op] = normalize(source.ML, kMax4Bit);
+        parameters[kParameterKSL0 + op] = normalize(source.KL, kMax2Bit);
+        parameters[kParameterDM + op] = normalize(source.WF, 1);
+        parameters[kParameterAM0 + op] = normalize(source.AM, 1);
+        parameters[kParameterVIB0 + op] = normalize(source.PM, 1);
+        parameters[kParameterEG0 + op] = normalize(source.EG, 1);
+        parameters[kParameterKSR0 + op] = normalize(source.KR, 1);
+    }
+    parameters[kParameterTL] = 1.0f - normalize(patch[0].TL, kMax6Bit);
+    parameters[kParameterFB] = normalize(patch[0].FB, kMax3Bit);
+    return parameters;
+}
+
 // Key on and off
 
 void SynthDriver::KeyOn(int note, float velocity) {
     const int index = ChooseChannelIndex();
-    SendPitch(opll_, index, CalculateBlockAndFNumber(note, parameters_, wheel_), true);
+    // Key off a stolen channel first, or the chip would not restart its envelope.
+    if (channels_[index].active) ReleaseChannel(index);
+    
+    const ChannelInfo& previous = channels_[lastChannel_];
+    const float previousPitch = previous.note + previous.glide;
+    ChannelInfo info;
+    info.active = true;
+    info.note = note;
+    if (portamento_ && hasPreviousNote_) StartGlide(info, previousPitch);
+    channels_[index] = info;
+    
+    SendPitch(opll_, index, GetBlockAndFNumber(info), true);
     SendProgramAndVolume(opll_, index, program_, velocity);
-    channels_[index] = {true, note};
     lastChannel_ = index;
+    hasPreviousNote_ = true;
 }
 
 void SynthDriver::KeyOff(int note) {
     for (int i = 0; i < kChannels; ++i) {
         ChannelInfo& info = channels_[i];
-        if (info.active && info.note == note) {
-            SendKeyOff(opll_, i, CalculateBlockAndFNumber(note, parameters_, wheel_));
-            info.active = false;
+        if (info.active && !info.held && info.note == note) {
+            if (holdPedal_) info.held = true;
+            else ReleaseChannel(i);
             break;
         }
     }
@@ -203,11 +262,16 @@ void SynthDriver::KeyOff(int note) {
 
 void SynthDriver::KeyOffAll() {
     for (int i = 0; i < kChannels; ++i) {
-        ChannelInfo& info = channels_[i];
-        if (info.active) {
-            SendKeyOff(opll_, i, CalculateBlockAndFNumber(info.note, parameters_, wheel_));
-            info.active = false;
-        }
+        if (channels_[i].active) ReleaseChannel(i);
+    }
+    hasPreviousNote_ = false;
+}
+
+void SynthDriver::SetHoldPedal(bool down) {
+    holdPedal_ = down;
+    if (down) return;
+    for (int i = 0; i < kChannels; ++i) {
+        if (channels_[i].held) ReleaseChannel(i);
     }
 }
 
@@ -215,10 +279,32 @@ void SynthDriver::KeyOffAll() {
 
 void SynthDriver::SetPitchWheel(float value) {
     wheel_ = value;
-    for (int i = 0; i < kChannels; ++i) {
-        const ChannelInfo& info = channels_[i];
-        SendPitch(opll_, i, CalculateBlockAndFNumber(info.note, parameters_, wheel_), info.active);
+    SendAllPitches();
+}
+
+void SynthDriver::SetModulation(float value) {
+    const bool wasOn = modulation_ > 0.0f;
+    modulation_ = std::clamp(value, 0.0f, 1.0f);
+    if (modulation_ > 0.0f) {
+        if (!wasOn) {
+            vibratoPhase_ = 0.0f;
+        }
+    } else if (wasOn) {
+        SendAllPitches(); // back to the unmodulated pitch
     }
+}
+
+void SynthDriver::SetVibratoRate(float value) {
+    vibratoRate_ = std::exp2(2.0f * value - 1.0f);
+}
+
+void SynthDriver::SetPortamento(bool on) {
+    portamento_ = on;
+}
+
+void SynthDriver::SetPortamentoTime(float value) {
+    // Squared for finer control of short times.
+    portamentoTime_ = value * value * kMaxPortamentoSeconds;
 }
 
 // Parameters
@@ -393,16 +479,73 @@ SynthDriver::String SynthDriver::GetParameterText(ParameterID id) const {
 // Output processing
 
 float SynthDriver::Step() {
+    if (++pitchUpdateCounter_ >= kPitchUpdateInterval) {
+        pitchUpdateCounter_ = 0;
+        if (modulation_ > 0.0f || IsGliding()) AdvancePitchModulation();
+    }
     return opll_.Step();
 }
 
 // Internal functions
+
+int SynthDriver::GetBlockAndFNumber(const ChannelInfo& info) const {
+    const float vibrato = modulation_ > 0.0f
+        ? modulation_ * kVibratoMaxDepth * std::sin(kTwoPi * vibratoPhase_)
+        : 0.0f;
+    // Take the block from the current position of the glide, as the F-number
+    // alone does not cover a glide over several octaves.
+    const float glideSemitones = std::floor(info.glide);
+    const int note = info.note + static_cast<int>(glideSemitones);
+    return CalculateBlockAndFNumber(note, parameters_, wheel_, vibrato + info.glide - glideSemitones);
+}
+
+bool SynthDriver::IsGliding() const {
+    return std::any_of(channels_.begin(), channels_.end(),
+                       [](const ChannelInfo& info) { return info.glide != 0.0f; });
+}
+
+void SynthDriver::StartGlide(ChannelInfo& info, float fromPitch) const {
+    const float updates = portamentoTime_ * sampleRate_ / kPitchUpdateInterval;
+    if (updates < 1.0f) return;
+    info.glide = fromPitch - info.note;
+    info.glideStep = std::abs(info.glide) / updates;
+}
+
+void SynthDriver::SendAllPitches() {
+    for (int i = 0; i < kChannels; ++i) {
+        const ChannelInfo& info = channels_[i];
+        SendPitch(opll_, i, GetBlockAndFNumber(info), info.active);
+    }
+}
+
+void SynthDriver::ReleaseChannel(int index) {
+    ChannelInfo& info = channels_[index];
+    SendKeyOff(opll_, index, GetBlockAndFNumber(info));
+    info.active = false;
+    info.held = false;
+}
+
+void SynthDriver::AdvancePitchModulation() {
+    for (ChannelInfo& info : channels_) {
+        if (std::abs(info.glide) <= info.glideStep) info.glide = 0.0f;
+        else info.glide -= std::copysign(info.glideStep, info.glide);
+    }
+    vibratoPhase_ += vibratoRate_ * kVibratoRateHz * kPitchUpdateInterval / sampleRate_;
+    vibratoPhase_ -= std::floor(vibratoPhase_);
+    SendAllPitches();
+}
 
 int SynthDriver::ChooseChannelIndex() const {
     int index = lastChannel_;
     for (int i = 0; i < kChannels - 1; ++i) {
         index = (index + 1) % kChannels;
         if (!channels_[index].active) return index;
+    }
+    // Prefer stealing a note that only the hold pedal keeps on.
+    index = lastChannel_;
+    for (int i = 0; i < kChannels; ++i) {
+        index = (index + 1) % kChannels;
+        if (channels_[index].held) return index;
     }
     // All the other channels are busy: steal the one after the last used.
     return (lastChannel_ + 1) % kChannels;

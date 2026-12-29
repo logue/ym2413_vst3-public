@@ -12,4 +12,17 @@ enum ParamIds : ParamID {
     kPitchWheelRange = 1,
     kFineTune = 2,
 };
+
+// Live MIDI controllers. They are not part of the saved state, so their IDs are
+// kept apart from the parameters above.
+enum PerformanceParamIds : ParamID {
+    kModulation = 1000,
+    kPitchBend = 1001,
+    kMainVolume = 1002,
+    kExpression = 1003,
+    kHoldPedal = 1004,
+    kVibratoRate = 1005,
+    kPortamentoTime = 1006,
+    kPortamento = 1007,
+};
 }
