@@ -5,3 +5,9 @@ section > cds-clickable-tile > img {
   object-position: top;
   width: 100%;
 }
+
+/* Keep a compact indicator on the same line as the text around it. */
+cds-icon-indicator[compact] {
+  display: inline-flex;
+  vertical-align: middle;
+}

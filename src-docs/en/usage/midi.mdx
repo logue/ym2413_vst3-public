@@ -1,28 +1,35 @@
+import { IconIndicator } from '@rspress/core/theme';
+
+export const PluginOnly = () => (
+  <IconIndicator kind="caution-minor" label="Plug-in feature" compact />
+);
+
 # MIDI controllers
 
 The plug-ins respond to the following MIDI messages. A CC value is divided by 127 and used as a 0 to 1 parameter value. The default is the state of a newly loaded plug-in, given as a CC value, with the displayed value or state in parentheses.
 
-| MIDI message   | Parameter               | Default           | P   | S   | R   |
-| -------------- | ----------------------- | ----------------- | --- | --- | --- |
-| CC 1           | Modulation (vibrato) \* | 0 (OFF)           | ✅  | ✅  | ❌️  |
-| CC 5           | Portamento Time \*      | 0                 | ✅  | ✅  | ❌️  |
-| CC 7           | Main Volume \*          | 100               | ✅  | ✅  | ✅  |
-| CC 11          | Expression \*           | 127               | ✅  | ✅  | ✅  |
-| CC 64          | Hold Pedal \*           | 0 (OFF)           | ✅  | ✅  | ❌️  |
-| CC 65          | Portamento \*           | 0 (OFF)           | ✅  | ✅  | ❌️  |
-| CC 71          | Feedback (FB)           | 0 (0)             | ❌️  | ✅  | ❌️  |
-| CC 72          | Carrier Release (RR)    | 0 (15)            | ❌️  | ✅  | ❌️  |
-| CC 73          | Carrier Attack (AR)     | 0 (15)            | ❌️  | ✅  | ❌️  |
-| CC 74          | Total Level (TL)        | 0 (63)            | ❌️  | ✅  | ❌️  |
-| CC 75          | Carrier Decay (DR)      | 0 (15)            | ❌️  | ✅  | ❌️  |
-| CC 76          | Modulation Rate \*      | 64 (about 6.4 Hz) | ✅  | ✅  | ❌️  |
-| CC 77          | Carrier Vibrato (VIB)   | 0 (OFF)           | ❌️  | ✅  | ❌️  |
-| CC 92          | Carrier Tremolo (AM)    | 0 (OFF)           | ❌️  | ✅  | ❌️  |
-| Pitch bend     | Pitch Bend \*           | Center (±0)       | ✅  | ✅  | ❌️  |
-| Program change | Instrument              | 0 (Violin)        | ✅  | ❌️  | ❌️  |
-| Program change | Preset                  | 0 (User)          | ❌️  | ✅  | ❌️  |
+| MIDI message   | Parameter                           | Default           | P   | S   | R   |
+| -------------- | ----------------------------------- | ----------------- | --- | --- | --- |
+| CC 1           | Modulation (vibrato) <PluginOnly /> | 0 (OFF)           | ✅  | ✅  | ❌️  |
+| CC 5           | Portamento Time <PluginOnly />      | 0                 | ✅  | ✅  | ❌️  |
+| CC 7           | Main Volume <PluginOnly />          | 100               | ✅  | ✅  | ✅  |
+| CC 11          | Expression <PluginOnly />           | 127               | ✅  | ✅  | ✅  |
+| CC 64          | Hold Pedal <PluginOnly />           | 0 (OFF)           | ✅  | ✅  | ❌️  |
+| CC 65          | Portamento <PluginOnly />           | 0 (OFF)           | ✅  | ✅  | ❌️  |
+| CC 71          | Feedback (FB)                       | 0 (0)             | ❌️  | ✅  | ❌️  |
+| CC 72          | Carrier Release (RR)                | 0 (15)            | ❌️  | ✅  | ❌️  |
+| CC 73          | Carrier Attack (AR)                 | 0 (15)            | ❌️  | ✅  | ❌️  |
+| CC 74          | Total Level (TL)                    | 0 (63)            | ❌️  | ✅  | ❌️  |
+| CC 75          | Carrier Decay (DR)                  | 0 (15)            | ❌️  | ✅  | ❌️  |
+| CC 76          | Modulation Rate <PluginOnly />      | 64 (about 6.4 Hz) | ✅  | ✅  | ❌️  |
+| CC 77          | Carrier Vibrato (VIB)               | 0 (OFF)           | ❌️  | ✅  | ❌️  |
+| CC 92          | Carrier Tremolo (AM)                | 0 (OFF)           | ❌️  | ✅  | ❌️  |
+| Pitch bend     | Pitch Bend <PluginOnly />           | Center (±0)       | ✅  | ✅  | ❌️  |
+| Program change | Instrument                          | 0 (Violin)        | ✅  | ❌️  | ❌️  |
+| Program change | Preset                              | 0 (User)          | ❌️  | ✅  | ❌️  |
 
-\* Not part of the YM2413 itself. The plug-in provides this function by controlling the pitch or the output in software.
+<PluginOnly /> Features with this icon are not part of the YM2413 itself. The plug-in provides them
+by controlling the pitch or the output in software.
 
 - **Modulation** is off at 0. From 1 to 127 it adds vibrato with a depth proportional to the value, up to ±50 cents. It works independently of the YM2413's built-in VIB switch.
 - **Main Volume and Expression** set the output level. The two values are multiplied together, and they start at 100 and 127 (full level) respectively.
