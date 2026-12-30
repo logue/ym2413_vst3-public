@@ -6,6 +6,8 @@ lockfile:
 minimumReleaseAge: 0
 
 permissions:
+  '@c60/rspress':
+    skills: true
   '@carbon/colors':
     build: false
   '@carbon/feature-flags':
