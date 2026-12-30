@@ -4,23 +4,23 @@ The plug-ins respond to the following MIDI messages. A CC value is divided by 12
 
 | MIDI message   | Parameter               | Default           | P   | S   | R   |
 | -------------- | ----------------------- | ----------------- | --- | --- | --- |
-| CC 1           | Modulation (vibrato) \* | 0 (OFF)           | ✅  | ✅  | ❌  |
-| CC 5           | Portamento Time \*      | 0                 | ✅  | ✅  | ❌  |
+| CC 1           | Modulation (vibrato) \* | 0 (OFF)           | ✅  | ✅  | ❌️  |
+| CC 5           | Portamento Time \*      | 0                 | ✅  | ✅  | ❌️  |
 | CC 7           | Main Volume \*          | 100               | ✅  | ✅  | ✅  |
 | CC 11          | Expression \*           | 127               | ✅  | ✅  | ✅  |
-| CC 64          | Hold Pedal \*           | 0 (OFF)           | ✅  | ✅  | ❌  |
-| CC 65          | Portamento \*           | 0 (OFF)           | ✅  | ✅  | ❌  |
-| CC 71          | Feedback (FB)           | 0 (0)             | ❌  | ✅  | ❌  |
-| CC 72          | Carrier Release (RR)    | 0 (15)            | ❌  | ✅  | ❌  |
-| CC 73          | Carrier Attack (AR)     | 0 (15)            | ❌  | ✅  | ❌  |
-| CC 74          | Total Level (TL)        | 0 (63)            | ❌  | ✅  | ❌  |
-| CC 75          | Carrier Decay (DR)      | 0 (15)            | ❌  | ✅  | ❌  |
-| CC 76          | Modulation Rate \*      | 64 (about 6.4 Hz) | ✅  | ✅  | ❌  |
-| CC 77          | Carrier Vibrato (VIB)   | 0 (OFF)           | ❌  | ✅  | ❌  |
-| CC 92          | Carrier Tremolo (AM)    | 0 (OFF)           | ❌  | ✅  | ❌  |
-| Pitch bend     | Pitch Bend \*           | Center (±0)       | ✅  | ✅  | ❌  |
-| Program change | Instrument              | 0 (Violin)        | ✅  | ❌  | ❌  |
-| Program change | Preset                  | 0 (User)          | ❌  | ✅  | ❌  |
+| CC 64          | Hold Pedal \*           | 0 (OFF)           | ✅  | ✅  | ❌️  |
+| CC 65          | Portamento \*           | 0 (OFF)           | ✅  | ✅  | ❌️  |
+| CC 71          | Feedback (FB)           | 0 (0)             | ❌️  | ✅  | ❌️  |
+| CC 72          | Carrier Release (RR)    | 0 (15)            | ❌️  | ✅  | ❌️  |
+| CC 73          | Carrier Attack (AR)     | 0 (15)            | ❌️  | ✅  | ❌️  |
+| CC 74          | Total Level (TL)        | 0 (63)            | ❌️  | ✅  | ❌️  |
+| CC 75          | Carrier Decay (DR)      | 0 (15)            | ❌️  | ✅  | ❌️  |
+| CC 76          | Modulation Rate \*      | 64 (about 6.4 Hz) | ✅  | ✅  | ❌️  |
+| CC 77          | Carrier Vibrato (VIB)   | 0 (OFF)           | ❌️  | ✅  | ❌️  |
+| CC 92          | Carrier Tremolo (AM)    | 0 (OFF)           | ❌️  | ✅  | ❌️  |
+| Pitch bend     | Pitch Bend \*           | Center (±0)       | ✅  | ✅  | ❌️  |
+| Program change | Instrument              | 0 (Violin)        | ✅  | ❌️  | ❌️  |
+| Program change | Preset                  | 0 (User)          | ❌️  | ✅  | ❌️  |
 
 \* Not part of the YM2413 itself. The plug-in provides this function by controlling the pitch or the output in software.
 
