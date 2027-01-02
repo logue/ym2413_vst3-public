@@ -71,7 +71,7 @@ To install them for the current user only:
 To create a ZIP that does not contain the SDK:
 
 ```powershell
-.\scripts\package-release.ps1 -Version 1.1.0
+.\scripts\package-release.ps1 -Version 1.2.0
 ```
 
 ## macOS
@@ -100,7 +100,7 @@ bash scripts/install-macos.sh
 
 The generated bundles are `build/VST3/Release/VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`.
 
-To create a DMG, run `VERSION=1.1.0 bash scripts/package-release-macos.sh`.
+To create a DMG, run `VERSION=1.2.0 bash scripts/package-release-macos.sh`.
 
 The build, the SDK validator, and loading and playback in a DAW have been verified on a real Mac. Before distributing a macOS build, sign and notarize it and check Gatekeeper behavior.
 

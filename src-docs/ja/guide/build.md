@@ -71,7 +71,7 @@ C:\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 SDK を含めない ZIP を作るには:
 
 ```powershell
-.\scripts\package-release.ps1 -Version 1.1.0
+.\scripts\package-release.ps1 -Version 1.2.0
 ```
 
 ## macOS
@@ -100,7 +100,7 @@ bash scripts/install-macos.sh
 
 生成物は `build/VST3/Release/VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。
 
-DMG を作るには `VERSION=1.1.0 bash scripts/package-release-macos.sh` を実行します。
+DMG を作るには `VERSION=1.2.0 bash scripts/package-release-macos.sh` を実行します。
 
 macOS 実機でビルド、SDK validator の通過、DAW での読み込みと動作を確認済みです。配布する場合は、コード署名と公証を行い、Gatekeeper の動作を確認してください。
 
