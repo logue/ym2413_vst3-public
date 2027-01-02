@@ -63,7 +63,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build:docs
+      # The release does not exist yet, so ReleaseDownload must not look it up. In
+      # the packages it links to the page of the latest release instead.
+      - run: GITHUB_REF_TYPE=branch pnpm build:docs
 
       - uses: actions/upload-artifact@v7
         with:
@@ -161,6 +163,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # starts docs.yml
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -188,3 +191,10 @@ jobs:
           flags=()
           if [[ "$VERSION" == *-* ]]; then flags+=(--prerelease); fi
           gh release create "$TAG" dist/* --verify-tag --title "$TAG" --notes-file notes.md --generate-notes "${flags[@]}"
+
+      # The installation page of the site has links to the files of the release.
+      - name: Update the documentation site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run docs.yml --ref main

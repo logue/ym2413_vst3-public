@@ -16,6 +16,8 @@ git ls-files
 
 Pushing a tag such as `1.2.0` (or `v1.2.0`) makes GitHub Actions (`.github/workflows/release.yml`) build the Windows, macOS and Linux versions and publish a release with the packages attached. Nothing is published if the build or the VST3 validator fails on any OS. Tags with a suffix, such as `1.2.0-beta.1`, become pre-releases.
 
+After publishing, the documentation site is also updated automatically (`.github/workflows/docs.yml`), so the download button on the installation page leads to the files of the new release. Pre-releases are not offered there.
+
 Checks in a DAW are not automated, so complete the checklist above before tagging.
 
 ```bash

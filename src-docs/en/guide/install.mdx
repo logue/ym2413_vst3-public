@@ -1,0 +1,67 @@
+import { ReleaseDownload } from '@rspress/core/theme';
+
+# Installation
+
+![VST2413](/assets/logo.png)
+
+## Download
+
+Prebuilt plug-ins are available. Download the file for your operating system.
+
+<ReleaseDownload />
+
+To build the plug-ins yourself, see [Build](./build).
+
+## Copying the plug-ins
+
+Put the plug-ins you want to use (`VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`) into the VST3 folder of your operating system. When updating, quit your DAW before replacing them.
+
+### Windows
+
+Extract the ZIP file and copy the `.vst3` bundles as complete **folders** to one of these locations.
+
+| For          | Location                               |
+| ------------ | -------------------------------------- |
+| All users    | `C:\Program Files\Common Files\VST3\`  |
+| Current user | `%LOCALAPPDATA%\Programs\Common\VST3\` |
+
+### macOS
+
+Open the DMG and drag the `.vst3` bundles onto the included `VST3` folder. They run on both Intel and Apple silicon.
+
+| For          | Location                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------ |
+| All users    | `/Library/Audio/Plug-Ins/VST3/` (where the included `VST3` folder leads; requires an administrator password) |
+| Current user | `~/Library/Audio/Plug-Ins/VST3/`                                                                             |
+
+:::note
+The macOS build is not code-signed or notarized. If macOS security (Gatekeeper) refuses to load it, remove the quarantine attribute after copying:
+
+```bash
+# Installed for all users
+sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/VST2413*.vst3
+
+# Installed for the current user
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/VST2413*.vst3
+```
+
+:::
+
+### Linux
+
+Extract the `.tar.gz` file and copy the `.vst3` bundles as complete folders to `~/.vst3/`.
+
+:::warning
+The Linux version is built on Ubuntu 24.04 and passes the VST3 validator, but it has not been tested in a DAW.
+:::
+
+## Loading in a DAW
+
+1. Start your DAW and rescan the plug-ins. In Cubase, use **Studio > VST Plug-in Manager**.
+2. Add VST2413P, VST2413R, or VST2413S to an instrument track.
+
+See [Usage](../usage/) for how to play them.
+
+## Uninstalling
+
+Quit your DAW and remove the complete `VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3` folders from the location you copied them to.

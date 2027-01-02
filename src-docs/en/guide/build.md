@@ -54,7 +54,21 @@ From **Developer PowerShell for VS 2026**:
 .\scripts\build-windows.ps1
 ```
 
-The generated bundles are `build\VST3\Release\VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory. To create a ZIP that does not contain the SDK:
+The generated bundles are `build\VST3\Release\VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory.
+
+To install them for all users, run in an elevated PowerShell:
+
+```powershell
+.\scripts\install-windows.ps1
+```
+
+To install them for the current user only:
+
+```powershell
+.\scripts\install-windows.ps1 -Destination "$env:LOCALAPPDATA\Programs\Common\VST3"
+```
+
+To create a ZIP that does not contain the SDK:
 
 ```powershell
 .\scripts\package-release.ps1 -Version 1.1.0

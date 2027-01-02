@@ -54,7 +54,21 @@ C:\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 .\scripts\build-windows.ps1
 ```
 
-生成物は `build\VST3\Release\VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。SDK を含めない ZIP を作るには:
+生成物は `build\VST3\Release\VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。
+
+全ユーザー用に入れるには、管理者権限の PowerShell で実行します。
+
+```powershell
+.\scripts\install-windows.ps1
+```
+
+現在のユーザーだけに入れるには、次のようにします。
+
+```powershell
+.\scripts\install-windows.ps1 -Destination "$env:LOCALAPPDATA\Programs\Common\VST3"
+```
+
+SDK を含めない ZIP を作るには:
 
 ```powershell
 .\scripts\package-release.ps1 -Version 1.1.0

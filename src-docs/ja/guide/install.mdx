@@ -1,0 +1,67 @@
+import { ReleaseDownload } from '@rspress/core/theme';
+
+# インストール
+
+![VST2413](/assets/logo.png)
+
+## ダウンロード
+
+ビルド済みのプラグインを配布しています。お使いの OS のファイルをダウンロードしてください。
+
+<ReleaseDownload />
+
+自分でビルドする場合は、[ビルド](./build)を参照してください。
+
+## プラグインの配置
+
+`VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` のうち、使うものを OS ごとの VST3 フォルダーへ入れます。更新するときは、DAW を終了してから上書きしてください。
+
+### Windows
+
+ZIP を展開し、`.vst3` を**フォルダーのまま**次のどちらかへコピーします。
+
+| 対象               | コピー先                               |
+| ------------------ | -------------------------------------- |
+| 全ユーザー         | `C:\Program Files\Common Files\VST3\`  |
+| 現在のユーザーのみ | `%LOCALAPPDATA%\Programs\Common\VST3\` |
+
+### macOS
+
+DMG を開き、`.vst3` を同梱の `VST3` フォルダーへドラッグします。Intel と Apple Silicon の両方で動作します。
+
+| 対象               | コピー先                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| 全ユーザー         | `/Library/Audio/Plug-Ins/VST3/`（同梱の `VST3` フォルダーのリンク先。管理者パスワードが必要） |
+| 現在のユーザーのみ | `~/Library/Audio/Plug-Ins/VST3/`                                                              |
+
+:::note
+macOS 版はコード署名・公証を行っていません。macOS のセキュリティ機能（Gatekeeper）に読み込みを拒否される場合は、配置後に隔離属性を外してください。
+
+```bash
+# 全ユーザー用に入れた場合
+sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/VST2413*.vst3
+
+# 現在のユーザー用に入れた場合
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/VST2413*.vst3
+```
+
+:::
+
+### Linux
+
+`.tar.gz` を展開し、`.vst3` をフォルダーのまま `~/.vst3/` へコピーします。
+
+:::warning
+Linux 版は Ubuntu 24.04 でビルドし、VST3 validator の通過を確認していますが、DAW での動作は確認していません。
+:::
+
+## DAW での読み込み
+
+1. DAW を起動し、プラグインを再スキャンします。Cubase では **スタジオ > VST プラグインマネージャー** から行います。
+2. インストゥルメントトラックに VST2413P、VST2413R、VST2413S のいずれかを追加します。
+
+音の出し方は[使い方](../usage/)を参照してください。
+
+## アンインストール
+
+DAW を終了し、配置先から `VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` をフォルダーごと削除します。
