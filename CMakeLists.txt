@@ -26,6 +26,13 @@ if (NOT EXISTS "${VST3_SDK_ROOT}/CMakeLists.txt")
         "(set VCPKG_ROOT or pass -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake). See src-docs/en/guide/build.md.")
 endif()
 
+# The emu2413 sound core is a git submodule.
+if (NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/emu2413/emu2413.c")
+    message(FATAL_ERROR
+        "The emu2413 submodule is missing. Run 'git submodule update --init' in the repository. "
+        "See src-docs/en/guide/build.md.")
+endif()
+
 # Keep SDK examples out of the product build.
 set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)

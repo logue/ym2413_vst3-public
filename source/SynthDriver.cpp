@@ -2,6 +2,7 @@
 #include "emu2413/emu2413.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 
 namespace {
@@ -207,7 +208,7 @@ std::array<float, SynthDriver::kParameters> SynthDriver::GetPresetParameters(Pro
     std::array<OPLL_PATCH, 2> patch{};
     OPLL_getDefaultPatch(OPLL_2413_TONE, id, patch.data());
     
-    const auto normalize = [](e_uint32 value, int max) { return static_cast<float>(value) / max; };
+    const auto normalize = [](std::uint32_t value, int max) { return static_cast<float>(value) / max; };
     Parameters parameters = MakeDefaultParameters();
     for (int op = 0; op < 2; ++op) {
         const OPLL_PATCH& source = patch[op];
@@ -217,7 +218,7 @@ std::array<float, SynthDriver::kParameters> SynthDriver::GetPresetParameters(Pro
         parameters[kParameterRR0 + op] = 1.0f - normalize(source.RR, kMax4Bit);
         parameters[kParameterMUL0 + op] = normalize(source.ML, kMax4Bit);
         parameters[kParameterKSL0 + op] = normalize(source.KL, kMax2Bit);
-        parameters[kParameterDM + op] = normalize(source.WF, 1);
+        parameters[kParameterDM + op] = normalize(source.WS, 1);
         parameters[kParameterAM0 + op] = normalize(source.AM, 1);
         parameters[kParameterVIB0 + op] = normalize(source.PM, 1);
         parameters[kParameterEG0 + op] = normalize(source.EG, 1);

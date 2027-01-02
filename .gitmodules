@@ -1,0 +1,3 @@
+[submodule "source/emu2413"]
+	path = source/emu2413
+	url = https://github.com/digital-sound-antiques/emu2413.git

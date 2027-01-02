@@ -13,12 +13,12 @@ VST2413 には複数のライセンスが適用されます。配布・改変・
 
 このプロジェクトは [keijiro/vst2413](https://github.com/keijiro/vst2413) を基にした派生 VST3 ポートです。
 
-- 元の VST2413 のファイルと `source/emu2413/` には、emu2413 の利用条件が適用されます。
+- 元の VST2413 のファイルには、元の `LICENSE` の指定により、emu2413 の利用条件（[当時の原文](https://github.com/keijiro/vst2413/blob/master/source/emu2413/readme.txt)）が適用されます。
 - このポートで追加した `vst3/`、CMake、スクリプト、説明文書は MIT License で提供します。ただし、第三者の通知文やロゴなど、別の条件が明記されているものを除きます。
 
 ## emu2413
 
-音源コアは Mitsutaka Okazaki 氏の emu2413 です。再配布するときは、原文の通知を削除・変更せず、改変したソースには改変版であることを明示してください。
+音源コアは Mitsutaka Okazaki 氏の [emu2413](https://github.com/digital-sound-antiques/emu2413) です。MIT License で提供されています。このリポジトリにはソースを含めず、Git サブモジュールとして無改変で参照しています。
 
 ## VST
 
@@ -32,7 +32,7 @@ VST3 SDK は MIT License、画面の描画に使う VSTGUI は BSD 3-Clause Lice
 
 | 構成要素   | 著作権者                                                                  | ライセンス                                         |
 | ---------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
-| emu2413    | Mitsutaka Okazaki                                                         | 独自ライセンス（原文通知の保持と改変の明示が条件） |
+| emu2413    | Mitsutaka Okazaki                                                         | MIT                                                |
 | VST3 SDK   | Steinberg Media Technologies GmbH                                         | MIT                                                |
 | VSTGUI     | Steinberg Media Technologies GmbH                                         | BSD 3-Clause                                       |
 | Expat      | Thai Open Source Software Center Ltd                                      | MIT                                                |

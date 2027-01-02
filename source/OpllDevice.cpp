@@ -1,5 +1,6 @@
 #include "OpllDevice.h"
 #include "emu2413/emu2413.h"
+#include <cstdint>
 #include <new>
 
 namespace {
@@ -21,11 +22,11 @@ OpllDevice::OpllDevice(unsigned int sampleRate)
 }
 
 void OpllDevice::SetSampleRate(unsigned int sampleRate) {
-    OPLL_set_rate(opll_.get(), sampleRate);
+    OPLL_setRate(opll_.get(), sampleRate);
 }
 
 void OpllDevice::WriteRegister(int address, int data) {
-    OPLL_writeReg(opll_.get(), static_cast<e_uint32>(address), static_cast<e_uint32>(data));
+    OPLL_writeReg(opll_.get(), static_cast<std::uint32_t>(address), static_cast<std::uint8_t>(data));
 }
 
 float OpllDevice::Step() {

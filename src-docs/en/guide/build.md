@@ -4,6 +4,22 @@ The VST3 SDK (MIT licensed) is obtained through [vcpkg](https://vcpkg.io/) manif
 
 Building it yourself is recommended over using the prebuilt binaries. Tool installation commands for each OS are listed below.
 
+## Getting the source
+
+The sound core, [emu2413](https://github.com/digital-sound-antiques/emu2413), is a Git submodule (`source/emu2413`). Clone with `--recurse-submodules`:
+
+```bash
+git clone --recurse-submodules https://github.com/logue/ym2413_vst3-public.git
+```
+
+In an existing clone, or after pulling updates, run:
+
+```bash
+git submodule update --init
+```
+
+GitHub's "Download ZIP" does not include submodules, so it cannot be built as is.
+
 ## Windows
 
 Requirements:
@@ -38,7 +54,21 @@ From **Developer PowerShell for VS 2026**:
 .\scripts\build-windows.ps1
 ```
 
-The generated bundles are `build\VST3\Release\VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory. To create a ZIP that does not contain the SDK:
+The generated bundles are `build\VST3\Release\VST2413P.vst3`, `VST2413R.vst3`, and `VST2413S.vst3`. Treat every `.vst3` as a complete directory.
+
+To install them for all users, run in an elevated PowerShell:
+
+```powershell
+.\scripts\install-windows.ps1
+```
+
+To install them for the current user only:
+
+```powershell
+.\scripts\install-windows.ps1 -Destination "$env:LOCALAPPDATA\Programs\Common\VST3"
+```
+
+To create a ZIP that does not contain the SDK:
 
 ```powershell
 .\scripts\package-release.ps1 -Version 1.1.0

@@ -2,7 +2,7 @@
 
 このリポジトリは [keijiro/vst2413](https://github.com/keijiro/vst2413) を出発点に、64-bit VST3 としてビルドできるよう整備した派生版です。原版を作者自身が変更・公開したものではありません。
 
-`source/emu2413/emu2413.c` は Mitsutaka Okazaki 氏の emu2413 を含みます。Windows ヘッダーと列挙子が衝突しないよう、エンベロープ状態の列挙子へ `EG_` 接頭辞を付けるだけの変更を加えました。音源アルゴリズムや音色テーブルは変更していません。この変更済みソースには、ファイル先頭にも改変版である旨を明記しています。
+音源コアの [emu2413](https://github.com/digital-sound-antiques/emu2413)（Mitsutaka Okazaki 氏）は、Git サブモジュール `source/emu2413` としてバージョン 1.7.1（コミット `cfcf0386c8bc1eba283cd032c5e27e75ee10d94d`）を参照します。ソースは改変していません。内蔵音色（ROM パッチ）と VST2413S のプリセットも、emu2413 が持つデータをそのまま使います。バージョン 1.1.0 までは、列挙子名だけを変更した emu2413 0.61 を同梱していました。
 
 `source/SynthDriver.cpp` と `source/SynthDriver.h` には、VST2413S で YM2413 の EG / KSR / KSL ビットをレジスタへ転送するための拡張があります。
 

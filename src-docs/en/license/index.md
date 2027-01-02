@@ -13,12 +13,12 @@ This page is a summary. The authoritative terms are in these documents, included
 
 This project is a derived VST3 port of [keijiro/vst2413](https://github.com/keijiro/vst2413).
 
-- The original VST2413 files and `source/emu2413/` are subject to the emu2413 terms.
+- The original VST2413 files are subject to the emu2413 terms ([original text at that time](https://github.com/keijiro/vst2413/blob/master/source/emu2413/readme.txt)), as designated by the original `LICENSE`.
 - Files added for this port (`vst3/`, CMake files, scripts, and documentation) are available under the MIT License, except for items that carry different terms, such as third-party notices and logos.
 
 ## emu2413
 
-The sound core is emu2413 by Mitsutaka Okazaki. When redistributing it, do not remove or alter the original notice, and plainly mark modified source as altered.
+The sound core is [emu2413](https://github.com/digital-sound-antiques/emu2413) by Mitsutaka Okazaki, available under the MIT License. Its source is not included in this repository; it is referenced unmodified as a Git submodule.
 
 ## VST
 
@@ -32,7 +32,7 @@ The VST3 SDK is provided under the MIT License, and VSTGUI, which draws the plug
 
 | Component  | Copyright holder                                                          | License                                                      |
 | ---------- | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| emu2413    | Mitsutaka Okazaki                                                         | Custom terms (keep the original notice and mark alterations) |
+| emu2413    | Mitsutaka Okazaki                                                         | MIT                                                          |
 | VST3 SDK   | Steinberg Media Technologies GmbH                                         | MIT                                                          |
 | VSTGUI     | Steinberg Media Technologies GmbH                                         | BSD 3-Clause                                                 |
 | Expat      | Thai Open Source Software Center Ltd                                      | MIT                                                          |

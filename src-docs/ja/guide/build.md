@@ -4,6 +4,22 @@ VST3 SDK（MIT ライセンス）は [vcpkg](https://vcpkg.io/) のマニフェ�
 
 配布バイナリより、各自の環境でビルドすることを推奨します。以下に OS ごとのツール導入コマンドを示します。
 
+## ソースの取得
+
+音源コアの [emu2413](https://github.com/digital-sound-antiques/emu2413) は Git サブモジュール（`source/emu2413`）です。`--recurse-submodules` を付けてクローンします。
+
+```bash
+git clone --recurse-submodules https://github.com/logue/ym2413_vst3-public.git
+```
+
+クローン済みの場合や、更新を取り込んだ後は次を実行します。
+
+```bash
+git submodule update --init
+```
+
+GitHub の「Download ZIP」にはサブモジュールが含まれないため、そのままではビルドできません。
+
 ## Windows
 
 必要なもの:
@@ -38,7 +54,21 @@ C:\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 .\scripts\build-windows.ps1
 ```
 
-生成物は `build\VST3\Release\VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。SDK を含めない ZIP を作るには:
+生成物は `build\VST3\Release\VST2413P.vst3`、`VST2413R.vst3`、`VST2413S.vst3` です。各 `.vst3` はフォルダー単位で扱ってください。
+
+全ユーザー用に入れるには、管理者権限の PowerShell で実行します。
+
+```powershell
+.\scripts\install-windows.ps1
+```
+
+現在のユーザーだけに入れるには、次のようにします。
+
+```powershell
+.\scripts\install-windows.ps1 -Destination "$env:LOCALAPPDATA\Programs\Common\VST3"
+```
+
+SDK を含めない ZIP を作るには:
 
 ```powershell
 .\scripts\package-release.ps1 -Version 1.1.0

@@ -6,6 +6,15 @@ else()
     set(vst2413_plugin_main ${VST3_SDK_ROOT}/public.sdk/source/main/linuxmain.cpp)
 endif()
 
+# The sound core, compiled unmodified. It is a separate library because the SDK
+# defines the macro RELEASE for its plug-ins, which is an enumerator in emu2413.c.
+add_library(emu2413 STATIC
+    ../source/emu2413/emu2413.c
+    ../source/emu2413/emu2413.h)
+set_target_properties(emu2413 PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    C_VISIBILITY_PRESET hidden)
+
 set(vst2413p_sources
     Vst2413P.cpp
     Vst2413P.h
@@ -19,12 +28,10 @@ set(vst2413p_sources
     ../source/SynthDriver.h
     ../source/OpllDevice.cpp
     ../source/OpllDevice.h
-    ../source/OutputGain.h
-    ../source/emu2413/emu2413.c
-    ../source/emu2413/emu2413.h)
+    ../source/OutputGain.h)
 
 smtg_add_vst3plugin(vst2413p PACKAGE_NAME "VST2413P" SOURCES_LIST ${vst2413p_sources})
-target_link_libraries(vst2413p PRIVATE sdk vstgui_support)
+target_link_libraries(vst2413p PRIVATE emu2413 sdk vstgui_support)
 target_include_directories(vst2413p PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../source)
 target_compile_features(vst2413p PRIVATE cxx_std_17)
 
@@ -46,12 +53,10 @@ set(vst2413r_sources
     ../source/RhythmDriver.h
     ../source/OpllDevice.cpp
     ../source/OpllDevice.h
-    ../source/OutputGain.h
-    ../source/emu2413/emu2413.c
-    ../source/emu2413/emu2413.h)
+    ../source/OutputGain.h)
 
 smtg_add_vst3plugin(vst2413r PACKAGE_NAME "VST2413R" SOURCES_LIST ${vst2413r_sources})
-target_link_libraries(vst2413r PRIVATE sdk vstgui_support)
+target_link_libraries(vst2413r PRIVATE emu2413 sdk vstgui_support)
 target_include_directories(vst2413r PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../source)
 target_compile_features(vst2413r PRIVATE cxx_std_17)
 smtg_target_add_plugin_resources(vst2413r
@@ -72,12 +77,10 @@ set(vst2413s_sources
     ../source/SynthDriver.h
     ../source/OpllDevice.cpp
     ../source/OpllDevice.h
-    ../source/OutputGain.h
-    ../source/emu2413/emu2413.c
-    ../source/emu2413/emu2413.h)
+    ../source/OutputGain.h)
 
 smtg_add_vst3plugin(vst2413s PACKAGE_NAME "VST2413S" SOURCES_LIST ${vst2413s_sources})
-target_link_libraries(vst2413s PRIVATE sdk vstgui_support)
+target_link_libraries(vst2413s PRIVATE emu2413 sdk vstgui_support)
 target_include_directories(vst2413s PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../source)
 target_compile_features(vst2413s PRIVATE cxx_std_17)
 smtg_target_add_plugin_resources(vst2413s

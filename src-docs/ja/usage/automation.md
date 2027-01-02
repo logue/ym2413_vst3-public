@@ -10,5 +10,5 @@ MIDI CC とピッチベンドによる操作は [MIDI コントローラー](./m
 
 本ガイドの説明文と表は、このプラグインの実装および YM2413 の動作を基に独自に記述しています。外部資料の文章・図・表は転載していません。
 
-- Yamaha, _YM2413 OPLL Applications Manual_
-- Mitsutaka Okazaki, `emu2413`（本リポジトリの `source/emu2413/`）
+- Yamaha, [_YM2413 OPLL Applications Manual_](https://map.grauw.nl/resources/sound/yamaha_ym2413_frs.pdf)
+- Mitsutaka Okazaki, [`emu2413`](https://github.com/digital-sound-antiques/emu2413)（サブモジュール `source/emu2413`）

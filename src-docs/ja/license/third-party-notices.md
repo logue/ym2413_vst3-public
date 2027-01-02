@@ -4,7 +4,7 @@
 
 | 構成要素       | 由来                                                                      | ライセンス / 配布時に必要なこと                                                                          |
 | -------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| emu2413        | Mitsutaka Okazaki                                                         | 原文通知を削除・変更しない。変更版は変更版であると明示する。                                             |
+| emu2413 1.7.1  | Mitsutaka Okazaki                                                         | MIT。著作権表示と許諾文を残す。                                                                          |
 | VST3 SDK 3.8.1 | Steinberg Media Technologies GmbH                                         | MIT。著作権表示と許諾文をコピーまたは主要部分へ残す。                                                    |
 | VSTGUI         | Steinberg Media Technologies GmbH                                         | BSD 3 条項。バイナリ配布では文書または配布物へ通知・免責条項を再掲する。権利者名を宣伝・推奨に使わない。 |
 | Expat          | Thai Open Source Software Center Ltd                                      | MIT。著作権表示と許諾文を残す。                                                                          |
@@ -18,25 +18,27 @@ VST / VST Compatible ロゴは Steinberg の商標です。SDK の `doc/artwork/
 
 ## ライセンス原文（英語）
 
-### emu2413 — Mitsutaka Okazaki
+### emu2413 — MIT License
 
-Copyright (C) Mitsutaka Okazaki 2004
+Copyright (c) 2001-2019 Mitsutaka Okazaki
 
-This software is provided 'as-is', without any express or implied warranty.
-In no event will the authors be held liable for any damages arising from
-the use of this software.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Permission is granted to anyone to use this software for any purpose,
-including commercial applications, and to alter it and redistribute it
-freely, subject to the following restrictions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-1. The origin of this software must not be misrepresented; you must not
-   claim that you wrote the original software. If you use this software
-   in a product, an acknowledgment in the product documentation would be
-   appreciated but is not required.
-2. Altered source versions must be plainly marked as such, and must not
-   be misrepresented as being the original software.
-3. This notice may not be removed or altered from any source distribution.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ### VST3 SDK 3.8.1 — MIT License
 

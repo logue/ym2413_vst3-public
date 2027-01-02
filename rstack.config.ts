@@ -72,7 +72,7 @@ define.doc({
   // GitHub Pages serves the site under the repository name, which differs from the package name.
   base: `/${packageJson.homepage.slice(packageJson.homepage.lastIndexOf('/') + 1)}/`,
   route: { exclude: ['components/**'] },
-  plugins: [pluginFullerene(), mermaid(), katex()],
+  plugins: [pluginFullerene({ release: 'logue/ym2413_vst3-public' }), mermaid(), katex()],
   themeConfig: {
     socialLinks: [
       {
