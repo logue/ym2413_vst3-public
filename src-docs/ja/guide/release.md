@@ -1,6 +1,6 @@
 # 公開前チェックリスト
 
-1. `source/emu2413/readme.txt` が原文のまま残っていること、`source/emu2413/emu2413.c` の改変表示が残っていることを確認します。
+1. `git submodule status` で、サブモジュール `source/emu2413` が意図したバージョンを指し、改変がないことを確認します。バージョンを変えた場合は、`src-docs/{ja,en}/license/` の `notice.md` と `third-party-notices.md` のバージョン表記とライセンス原文も更新します。
 2. `pnpm build:docs` で `docs/` を生成し、ライセンス文書（`src-docs/{ja,en}/license/` の `third-party-notices.md`、`notice.md`、`acknowledgments.md`。配布物では `licenses/`）、`docs/`、VST Compatible ロゴを配布物に同梱します。Windows ZIP は `scripts/package-release.ps1`、macOS DMG は `scripts/package-release-macos.sh` がこれを行います。
 3. Windows では `scripts/build-windows.ps1` を実行し、各 `.vst3` に対して VST3 validator と Cubase Pro 13 の読み込み・発音を確認します。
 4. macOS では `scripts/build-macos.sh` を実行し、universal binary（x86_64 / arm64）であることと DAW での読み込み・発音を確認します。macOS 版はコード署名・公証を行っていないため、リリースノートにその旨を明記します。

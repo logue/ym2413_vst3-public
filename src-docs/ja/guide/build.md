@@ -4,6 +4,22 @@ VST3 SDK（MIT ライセンス）は [vcpkg](https://vcpkg.io/) のマニフェ�
 
 配布バイナリより、各自の環境でビルドすることを推奨します。以下に OS ごとのツール導入コマンドを示します。
 
+## ソースの取得
+
+音源コアの [emu2413](https://github.com/digital-sound-antiques/emu2413) は Git サブモジュール（`source/emu2413`）です。`--recurse-submodules` を付けてクローンします。
+
+```bash
+git clone --recurse-submodules https://github.com/logue/ym2413_vst3-public.git
+```
+
+クローン済みの場合や、更新を取り込んだ後は次を実行します。
+
+```bash
+git submodule update --init
+```
+
+GitHub の「Download ZIP」にはサブモジュールが含まれないため、そのままではビルドできません。
+
 ## Windows
 
 必要なもの:

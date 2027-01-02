@@ -10,5 +10,5 @@ See [MIDI controllers](./midi) for control by MIDI CC and pitch bend.
 
 The explanations and tables in this guide were independently written from the plug-in implementation and YM2413 behavior. No third-party prose, diagram, or table is reproduced.
 
-- Yamaha, _YM2413 OPLL Applications Manual_
-- Mitsutaka Okazaki, `emu2413` (`source/emu2413/` in this repository)
+- Yamaha, [_YM2413 OPLL Applications Manual_](https://map.grauw.nl/resources/sound/yamaha_ym2413_frs.pdf)
+- Mitsutaka Okazaki, [`emu2413`](https://github.com/digital-sound-antiques/emu2413) (submodule `source/emu2413`)

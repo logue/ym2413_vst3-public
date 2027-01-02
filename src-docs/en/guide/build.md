@@ -4,6 +4,22 @@ The VST3 SDK (MIT licensed) is obtained through [vcpkg](https://vcpkg.io/) manif
 
 Building it yourself is recommended over using the prebuilt binaries. Tool installation commands for each OS are listed below.
 
+## Getting the source
+
+The sound core, [emu2413](https://github.com/digital-sound-antiques/emu2413), is a Git submodule (`source/emu2413`). Clone with `--recurse-submodules`:
+
+```bash
+git clone --recurse-submodules https://github.com/logue/ym2413_vst3-public.git
+```
+
+In an existing clone, or after pulling updates, run:
+
+```bash
+git submodule update --init
+```
+
+GitHub's "Download ZIP" does not include submodules, so it cannot be built as is.
+
 ## Windows
 
 Requirements:
