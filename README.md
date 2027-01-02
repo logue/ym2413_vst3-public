@@ -47,7 +47,7 @@ A VST3 instrument that emulates the [YM2413](https://en.wikipedia.org/wiki/Yamah
 
 - [Installation](https://logue.dev/ym2413_vst3-public/guide/install)
 - [Usage](https://logue.dev/ym2413_vst3-public/usage/)
-- [Build](https://logue.ev/ym2413_vst3-public/guide/build)
+- [Build](https://logue.dev/ym2413_vst3-public/guide/build)
 - [License](https://logue.dev/ym2413_vst3-public/license/)
 
 ## License
