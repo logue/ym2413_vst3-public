@@ -14,12 +14,12 @@
 
 ## ドキュメント
 
-**<https://logue.github.io/ym2413_vst3-public/ja/>**
+**<https://logue.dev/ym2413_vst3-public/ja/>**
 
-- [インストール](https://logue.github.io/ym2413_vst3-public/ja/guide/install)
-- [使い方](https://logue.github.io/ym2413_vst3-public/ja/usage/)
-- [ビルド](https://logue.github.io/ym2413_vst3-public/ja/guide/build)
-- [ライセンス](https://logue.github.io/ym2413_vst3-public/ja/license/)
+- [インストール](https://logue.dev/ym2413_vst3-public/ja/guide/install)
+- [使い方](https://logue.dev/ym2413_vst3-public/ja/usage/)
+- [ビルド](https://logue.dev/ym2413_vst3-public/ja/guide/build)
+- [ライセンス](https://logue.dev/ym2413_vst3-public/ja/license/)
 
 ## ライセンス
 
@@ -43,15 +43,15 @@ A VST3 instrument that emulates the [YM2413](https://en.wikipedia.org/wiki/Yamah
 
 ## Documentation
 
-**<https://logue.github.io/ym2413_vst3-public/>**
+**<https://logue.dev/ym2413_vst3-public/>**
 
-- [Installation](https://logue.github.io/ym2413_vst3-public/guide/install)
-- [Usage](https://logue.github.io/ym2413_vst3-public/usage/)
-- [Build](https://logue.github.io/ym2413_vst3-public/guide/build)
-- [License](https://logue.github.io/ym2413_vst3-public/license/)
+- [Installation](https://logue.dev/ym2413_vst3-public/guide/install)
+- [Usage](https://logue.dev/ym2413_vst3-public/usage/)
+- [Build](https://logue.ev/ym2413_vst3-public/guide/build)
+- [License](https://logue.dev/ym2413_vst3-public/license/)
 
 ## License
 
-This is a derived VST3 port of [keijiro/vst2413](https://github.com/keijiro/vst2413). Several licenses apply. Before redistributing or modifying it, read [LICENSE](LICENSE) and the [third-party software notices](https://logue.github.io/ym2413_vst3-public/license/third-party-notices).
+This is a derived VST3 port of [keijiro/vst2413](https://github.com/keijiro/vst2413). Several licenses apply. Before redistributing or modifying it, read [LICENSE](LICENSE) and the [third-party software notices](https://logue.dev/ym2413_vst3-public/license/third-party-notices).
 
 VST is a trademark of Steinberg Media Technologies GmbH. This project is not endorsed by, sponsored by, or affiliated with Steinberg or the original author.

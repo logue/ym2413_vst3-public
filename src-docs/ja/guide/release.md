@@ -4,7 +4,7 @@
 2. `pnpm build:docs` で `docs/` を生成し、ライセンス文書（`src-docs/{ja,en}/license/` の `third-party-notices.md`、`notice.md`、`acknowledgments.md`。配布物では `licenses/`）、`docs/`、VST Compatible ロゴを配布物に同梱します。Windows ZIP は `scripts/package-release.ps1`、macOS DMG は `scripts/package-release-macos.sh` がこれを行います。
 3. Windows では `scripts/build-windows.ps1` を実行し、各 `.vst3` に対して VST3 validator と Cubase Pro 13 の読み込み・発音を確認します。
 4. macOS では `scripts/build-macos.sh` を実行し、universal binary（x86_64 / arm64）であることと DAW での読み込み・発音を確認します。macOS 版はコード署名・公証を行っていないため、リリースノートにその旨を明記します。
-5. 各 `vst3/Vst2413*Factory.cpp` の `BEGIN_FACTORY_DEF` URL が `https://github.com/ruliciamisaki/ym2413_vst3-public` であることを確認します。原版の URL は設定せず、権利者による承認があるような表示を避けます。
+5. 各 `vst3/Vst2413*Factory.cpp` の `BEGIN_FACTORY_DEF` の URL 欄が 3 ファイルとも同じで、このリポジトリ（`https://github.com/logue/ym2413_vst3-public`）、マニュアル（`https://logue.dev/ym2413_vst3-public/`、`(Manual)` 付き）、元のリポジトリ（`https://github.com/ruliciamisaki/ym2413_vst3-public`、`(Original)` 付き）の順に並んでいることを確認します。全体で 255 文字以内に収めます。keijiro 氏の原版の URL は設定せず、権利者による承認があるような表示を避けます。
 6. `origin` がこの公開用リポジトリを指し、旧 VST2 プロジェクト、ビルド生成物、VST3 SDK 本体、private リポジトリの履歴が含まれていないことを確認します。
 
 ```powershell
