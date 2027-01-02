@@ -2,16 +2,16 @@
 <vstgui-ui-description version="1">
   <fonts/>
   <colors>
-    <color name="Case" rgba="#262626ff"/>
-    <color name="Case Edge" rgba="#161616ff"/>
-    <color name="Panel" rgba="#393939ff"/>
-    <color name="Panel Light" rgba="#525252ff"/>
+    <color name="Case" rgba="#21272aff"/>
+    <color name="Case Edge" rgba="#121619ff"/>
+    <color name="Panel" rgba="#343a3fff"/>
+    <color name="Panel Light" rgba="#4d5358ff"/>
     <color name="Screen" rgba="#071908ff"/>
     <color name="LCD" rgba="#6fdc8cff"/>
     <color name="Accent" rgba="#f1c21bff"/>
-    <color name="Ink" rgba="#f4f4f4ff"/>
-    <color name="Muted" rgba="#c6c6c6ff"/>
-    <color name="Knob" rgba="#161616ff"/>
+    <color name="Ink" rgba="#f2f4f8ff"/>
+    <color name="Muted" rgba="#c1c7cdff"/>
+    <color name="Knob" rgba="#121619ff"/>
   </colors>
   <control-tags>
     <control-tag name="Instrument" tag="0"/>
